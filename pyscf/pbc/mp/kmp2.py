@@ -748,14 +748,14 @@ class KMP2(mp2.MP2):
         self.kpts = mf.kpts
         if isinstance(self.kpts, libkpts.KPoints):
             self.nkpts = self.kpts.nkpts
-            self.khelper = kpts_helper.KptsHelper(mf.cell, mf.kpts.kpts)
+            self.khelper = kpts_helper.KptsHelper(mf.cell, mf.kpts.kpts, init_symm_map=False)
             #padding has to be after transformation
             self.mo_energy = self.kpts.transform_mo_energy(mf.mo_energy)
             self.mo_coeff = self.kpts.transform_mo_coeff(mo_coeff)
             self.mo_occ = self.kpts.transform_mo_occ(mo_occ)
         else:
             self.nkpts = len(self.kpts)
-            self.khelper = kpts_helper.KptsHelper(mf.cell, mf.kpts)
+            self.khelper = kpts_helper.KptsHelper(mf.cell, mf.kpts, init_symm_map=False)
             self.mo_energy = mf.mo_energy
             self.mo_coeff = mo_coeff
             self.mo_occ = mo_occ
@@ -826,30 +826,3 @@ from pyscf.pbc import scf
 scf.khf.KRHF.MP2 = lib.class_as_method(KRMP2)
 scf.kghf.KGHF.MP2 = None
 scf.krohf.KROHF.MP2 = None
-
-
-if __name__ == '__main__':
-    from pyscf.pbc import gto, scf, mp
-
-    cell = gto.Cell()
-    cell.atom='''
-    C 0.000000000000   0.000000000000   0.000000000000
-    C 1.685068664391   1.685068664391   1.685068664391
-    '''
-    cell.basis = 'gth-szv'
-    cell.pseudo = 'gth-pade'
-    cell.a = '''
-    0.000000000, 3.370137329, 3.370137329
-    3.370137329, 0.000000000, 3.370137329
-    3.370137329, 3.370137329, 0.000000000'''
-    cell.unit = 'B'
-    cell.verbose = 5
-    cell.build()
-
-    # Running HF and MP2 with 1x1x2 Monkhorst-Pack k-point mesh
-    kmf = scf.KRHF(cell, kpts=cell.make_kpts([1,1,2]), exxdiv=None)
-    ehf = kmf.kernel()
-
-    mymp = mp.KMP2(kmf)
-    emp2, t2 = mymp.kernel()
-    print(emp2 - -0.204721432828996)

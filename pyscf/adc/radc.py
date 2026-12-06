@@ -23,6 +23,7 @@
 '''
 Restricted algebraic diagrammatic construction
 '''
+import warnings
 import numpy as np
 from pyscf import lib
 from pyscf.lib import logger
@@ -51,6 +52,12 @@ def kernel(adc, nroots=1, guess=None, eris=None, verbose=None):
         eris = adc.transform_integrals()
 
     if adc.approx_trans_moments:
+        warnings.warn(
+            "approx_trans_moments now defaults to True: transition moments, <S^2>, "
+            "1-RDMs and FNO energy corrections are computed approximately; "
+            "ADC energies are unaffected. Set myadc.approx_trans_moments = False "
+            "before kernel() for exact results.",
+            stacklevel=2)
         if adc.method in ("adc(2)", "adc(2)-x"):
             logger.warn(
                 adc,
@@ -153,9 +160,6 @@ def make_ref_rdm1(adc, with_frozen=True, ao_repr=False):
     ### OCC-VIR ###
     OPDM[:nocc, nocc:] += lib.einsum('IA->IA', t2_ce, optimize = einsum_type).copy()
 
-    ### VIR-OCC ###
-    OPDM[nocc:, :nocc] += lib.einsum('IA->AI', t2_ce, optimize = einsum_type).copy()
-
     ### VIR-VIR ###
     OPDM[nocc:, nocc:] += 2 * lib.einsum('ijAa,ijBa->AB', t1_ccee, t1_ccee, optimize = einsum_type)
     OPDM[nocc:, nocc:] -= lib.einsum('ijAa,jiBa->AB', t1_ccee, t1_ccee, optimize = einsum_type)
@@ -170,31 +174,29 @@ def make_ref_rdm1(adc, with_frozen=True, ao_repr=False):
             t3_ce = np.zeros((nocc, nvir))
 
         #### OCC-OCC ###
-        OPDM[:nocc, :nocc] -= 2 * lib.einsum('Iiab,Jiab->IJ',
-                                             t1_ccee, t2_ccee, optimize = einsum_type)
-        OPDM[:nocc, :nocc] += lib.einsum('Iiab,Jiba->IJ', t1_ccee, t2_ccee, optimize = einsum_type)
-        OPDM[:nocc, :nocc] -= 2 * lib.einsum('Jiab,Iiab->IJ',
-                                             t1_ccee, t2_ccee, optimize = einsum_type)
-        OPDM[:nocc, :nocc] += lib.einsum('Jiab,Iiba->IJ', t1_ccee, t2_ccee, optimize = einsum_type)
+        temp = np.zeros((nocc, nocc))
+        temp -= 2 * lib.einsum('Iiab,Jiab->IJ',
+                               t1_ccee, t2_ccee, optimize = einsum_type)
+        temp += lib.einsum('Iiab,Jiba->IJ', t1_ccee, t2_ccee, optimize = einsum_type)
+        OPDM[:nocc, :nocc] += temp + temp.T
 
         ##### OCC-VIR ### ####
-        OPDM[:nocc, nocc:]  += lib.einsum('IA->IA', t3_ce, optimize = einsum_type).copy()
         OPDM[:nocc, nocc:] +=  lib.einsum('IiAa,ia->IA', t1_ccee, t2_ce, optimize = einsum_type)
         OPDM[:nocc, nocc:] -= 1/2 * \
             lib.einsum('iIAa,ia->IA', t1_ccee, t2_ce, optimize = einsum_type)
-        ###### VIR-OCC ###
-        OPDM[nocc:, :nocc]  += lib.einsum('IA->AI', t3_ce, optimize = einsum_type).copy()
-        OPDM[nocc:, :nocc]  += lib.einsum('IiAa,ia->AI', t1_ccee, t2_ce, optimize = einsum_type)
-        OPDM[nocc:, :nocc]  -= 1/2 * \
-            lib.einsum('iIAa,ia->AI', t1_ccee, t2_ce, optimize = einsum_type)
+
+        if adc.approx_trans_moments is False:
+            OPDM[:nocc, nocc:] += lib.einsum('IA->IA', t3_ce, optimize = einsum_type).copy()
 
         ##### VIR-VIR ###
-        OPDM[nocc:, nocc:] += 2 * lib.einsum('ijAa,ijBa->AB',
-                                             t1_ccee, t2_ccee, optimize = einsum_type)
-        OPDM[nocc:, nocc:] -= lib.einsum('ijAa,jiBa->AB', t1_ccee, t2_ccee, optimize = einsum_type)
-        OPDM[nocc:, nocc:] += 2 * lib.einsum('ijBa,ijAa->AB',
-                                             t1_ccee, t2_ccee, optimize = einsum_type)
-        OPDM[nocc:, nocc:] -= lib.einsum('ijBa,jiAa->AB', t1_ccee, t2_ccee, optimize = einsum_type)
+        temp = np.zeros((nvir, nvir))
+        temp += 2 * lib.einsum('ijAa,ijBa->AB',
+                               t1_ccee, t2_ccee, optimize = einsum_type)
+        temp -= lib.einsum('ijAa,jiBa->AB', t1_ccee, t2_ccee, optimize = einsum_type)
+        OPDM[nocc:, nocc:] += temp + temp.T
+
+    ### VIR-OCC ###
+    OPDM[nocc:, :nocc] = OPDM[:nocc, nocc:].T
 
     if with_frozen and adc.frozen is not None:
         nmo = adc.mo_occ.size
@@ -363,7 +365,7 @@ class RADC(lib.StreamObject):
         self.method_type = "ip"
         self.with_df = None
         self.compute_properties = True
-        self.approx_trans_moments = False
+        self.approx_trans_moments = True
         self.evec_print_tol = 0.1
         self.spec_factor_print_tol = 0.1
         self.ncvs = None
@@ -616,95 +618,3 @@ class RADC(lib.StreamObject):
                 list_rdm1[i] = rdm1
 
         return list_rdm1
-
-
-if __name__ == '__main__':
-    from pyscf import scf
-    from pyscf import gto
-    from pyscf import adc
-
-    r = 1.098
-    mol = gto.Mole()
-    mol.atom = [
-        ['N', (0., 0.    , -r/2   )],
-        ['N', (0., 0.    ,  r/2)],]
-    mol.basis = {'N':'aug-cc-pvdz'}
-    mol.verbose = 0
-    mol.build()
-    mf = scf.RHF(mol)
-    mf.conv_tol = 1e-12
-    mf.kernel()
-
-    myadc = adc.ADC(mf)
-    ecorr, t_amp1, t_amp2 = myadc.kernel_gs()
-    print(ecorr - -0.32201692360512324)
-
-    myadcip = adc.radc_ip.RADCIP(myadc)
-    e,v,p = kernel(myadcip,nroots=3)
-    print("ADC(2) IP energies")
-    print (e[0] - 0.5434389910483670)
-    print (e[1] - 0.6240296243595950)
-    print (e[2] - 0.6240296243595956)
-
-    print("ADC(2) IP spectroscopic factors")
-    print (p[0] - 1.7688097076459075)
-    print (p[1] - 1.8192921131700284)
-    print (p[2] - 1.8192921131700293)
-
-    myadcea = adc.radc_ea.RADCEA(myadc)
-    e,v,p = kernel(myadcea,nroots=3)
-    print("ADC(2) EA energies")
-    print (e[0] - 0.0961781923822576)
-    print (e[1] - 0.1258326916409743)
-    print (e[2] - 0.1380779405750178)
-
-    print("ADC(2) EA spectroscopic factors")
-    print (p[0] - 1.9832854445007961)
-    print (p[1] - 1.9634368668786559)
-    print (p[2] - 1.9783719593912672)
-
-    myadc = adc.ADC(mf)
-    myadc.method = "adc(3)"
-    ecorr, t_amp1, t_amp2 = myadc.kernel_gs()
-    print(ecorr - -0.31694173142858517)
-
-    myadcip = adc.radc_ip.RADCIP(myadc)
-    e,v,p = kernel(myadcip,nroots=3)
-    print("ADC(3) IP energies")
-    print (e[0] - 0.5667526829981027)
-    print (e[1] - 0.6099995170092525)
-    print (e[2] - 0.6099995170092529)
-
-    print("ADC(3) IP spectroscopic factors")
-    print (p[0] - 1.8173191958988848)
-    print (p[1] - 1.8429224413853840)
-    print (p[2] - 1.8429224413853851)
-
-    myadcea = adc.radc_ea.RADCEA(myadc)
-    e,v,p = kernel(myadcea,nroots=3)
-
-    print("ADC(3) EA energies")
-    print (e[0] - 0.0936790850738445)
-    print (e[1] - 0.0983654552141278)
-    print (e[2] - 0.1295709313652367)
-
-    print("ADC(3) EA spectroscopic factors")
-    print (p[0] - 1.8324175318668088)
-    print (p[1] - 1.9840991060607487)
-    print (p[2] - 1.9638550014980212)
-
-    myadc.method = "adc(2)-x"
-    e,v,p = myadc.kernel(nroots=4)
-    print("ADC(2)-x IP energies")
-    print (e[0] - 0.5405255360673724)
-    print (e[1] - 0.6208026698756577)
-    print (e[2] - 0.6208026698756582)
-    print (e[3] - 0.6465332771967947)
-
-    myadc.method_type = "ea"
-    e,v,p = myadc.kernel(nroots=4)
-    print("ADC(2)-x EA energies")
-    print (e[0] - 0.0953065329985665)
-    print (e[1] - 0.1238833070823509)
-    print (e[2] - 0.1365693811939308)
-    print (e[3] - 0.1365693811939316)
