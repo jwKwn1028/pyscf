@@ -1,0 +1,39 @@
+# Generated statically by tools/static_stubs.py from PySCF 2.15.0. Do not edit:
+# put corrections in tools/stub_overrides.toml and generate again.
+
+from typing import Any, Sequence
+from _typeshed import Incomplete
+from numpy.typing import ArrayLike, NDArray
+from typing_extensions import TypeAlias
+import pyscf.hessian.rhf
+import pyscf.lib.logger
+import pyscf.scf.hf
+
+from pyscf import lib as lib
+from pyscf.lib import logger as logger
+from pyscf.scf import ucphf as ucphf
+from pyscf.hessian import rhf as _rhf_rhf_hess
+from pyscf.hessian.rhf import _get_jk as _get_jk
+from pyscf.hessian.rhf import _make_vhfopt as _make_vhfopt
+from pyscf.scf import _response_functions as _response_functions
+from pyscf.grad import uhf as uhf
+from pyscf import scf as scf
+
+_Array: TypeAlias = NDArray[Any]
+_ArrayLike: TypeAlias = ArrayLike
+
+rhf_hess = _rhf_rhf_hess
+def hess_elec(hessobj: pyscf.hessian.rhf.HessianBase, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., mo1: Incomplete = ..., mo_e1: Incomplete = ..., h1ao: Incomplete = ..., atmlst: Sequence[int] | _Array | None = ..., max_memory: float = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> Incomplete: ...
+def partial_hess_elec(hessobj: pyscf.hessian.rhf.HessianBase, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ..., max_memory: float = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> _Array: ...
+def _partial_hess_ejk(hessobj: pyscf.hessian.rhf.HessianBase, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ..., max_memory: float = ..., verbose: int | pyscf.lib.logger.Logger | None = ..., with_k: bool = ...) -> tuple[_Array, _Array, _Array]: ...
+def make_h1(hessobj: pyscf.hessian.rhf.HessianBase, mo_coeff: _ArrayLike, mo_occ: _ArrayLike, chkfile: str | bool | None = ..., atmlst: Sequence[int] | _Array | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> tuple[Incomplete, Incomplete]: ...
+def solve_mo1(mf: pyscf.scf.hf.SCF, mo_energy: _ArrayLike, mo_coeff: _ArrayLike, mo_occ: _ArrayLike, h1ao: Incomplete, fx: Incomplete = ..., atmlst: Sequence[int] | _Array | None = ..., max_memory: float = ..., verbose: int | pyscf.lib.logger.Logger | None = ..., max_cycle: int = ..., level_shift: float = ...) -> tuple[tuple[Incomplete, Incomplete], tuple[Incomplete, Incomplete]]: ...
+def gen_vind(mf: pyscf.scf.hf.SCF, mo_coeff: _ArrayLike, mo_occ: _ArrayLike) -> Incomplete: ...
+def gen_hop(hobj: Incomplete, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> tuple[Incomplete, _Array]: ...
+
+class Hessian(pyscf.hessian.rhf.HessianBase):
+    def solve_mo1(self, mo_energy: _ArrayLike, mo_coeff: _ArrayLike, mo_occ: _ArrayLike, h1ao: Incomplete, fx: Incomplete = ..., atmlst: Sequence[int] | _Array | None = ..., max_memory: float = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> tuple[tuple[Incomplete, Incomplete], tuple[Incomplete, Incomplete]]: ...
+    def partial_hess_elec(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ..., max_memory: float = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> _Array: ...
+    def hess_elec(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., mo1: Incomplete = ..., mo_e1: Incomplete = ..., h1ao: Incomplete = ..., atmlst: Sequence[int] | _Array | None = ..., max_memory: float = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> Incomplete: ...
+    def make_h1(self, mo_coeff: _ArrayLike, mo_occ: _ArrayLike, chkfile: str | bool | None = ..., atmlst: Sequence[int] | _Array | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> tuple[Incomplete, Incomplete]: ...
+    def gen_hop(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> tuple[Incomplete, _Array]: ...

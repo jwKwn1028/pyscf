@@ -1,0 +1,126 @@
+# Generated statically by tools/static_stubs.py from PySCF 2.15.0. Do not edit:
+# put corrections in tools/stub_overrides.toml and generate again.
+
+from typing import Any, Sequence
+from _typeshed import Incomplete
+from numpy.typing import ArrayLike, NDArray
+from typing_extensions import Self, TypeAlias
+import pyscf.cc.ccsd
+import pyscf.pbc.cc.eom_kccsd_ghf
+
+from pyscf import lib as lib
+from pyscf.lib import logger as logger
+from pyscf.pbc.cc import eom_kccsd_ghf as _eom_kccsd_ghf_eom_kgccsd
+from pyscf.pbc.cc import kccsd as kccsd
+from pyscf.pbc.lib import kpts_helper as kpts_helper
+from pyscf.lib.parameters import LOOSE_ZERO_TOL as LOOSE_ZERO_TOL
+from pyscf.lib.parameters import LARGE_DENOM as LARGE_DENOM
+from pyscf.pbc.cc import kintermediates_uhf as kintermediates_uhf
+from pyscf.pbc.mp.kump2 import get_frozen_mask as get_frozen_mask
+from pyscf.pbc.mp.kump2 import get_nocc as get_nocc
+from pyscf.pbc.mp.kump2 import get_nmo as get_nmo
+from pyscf.pbc.mp.kump2 import padded_mo_coeff as padded_mo_coeff
+from pyscf.pbc.mp.kump2 import padding_k_idx as padding_k_idx
+from pyscf.lib.numpy_helper import einsum as einsum
+
+_Array: TypeAlias = NDArray[Any]
+_ArrayLike: TypeAlias = ArrayLike
+
+eom_kgccsd = _eom_kccsd_ghf_eom_kgccsd
+def amplitudes_to_vector_ip(r1: _ArrayLike, r2: _ArrayLike, kshift: int, kconserv: _ArrayLike) -> _Array: ...
+def vector_to_amplitudes_ip(vector: _ArrayLike, kshift: int, nkpts: int, nmo: int | Sequence[int], nocc: int | Sequence[int], kconserv: _ArrayLike) -> tuple[tuple[Incomplete, Incomplete], tuple[_Array, Incomplete, Incomplete, _Array]]: ...
+def ipccsd_matvec(eom: Incomplete, vector: _ArrayLike, kshift: int, imds: Incomplete = ..., diag: _ArrayLike | None = ...) -> _Array: ...
+def ipccsd_diag(eom: Incomplete, kshift: int, imds: Incomplete = ...) -> _Array: ...
+def mask_frozen_ip(eom: Incomplete, vector: _ArrayLike, kshift: int, const: Incomplete = ...) -> Incomplete: ...
+def get_padding_k_idx(eom: Incomplete, cc: pyscf.cc.ccsd.CCSDBase) -> tuple[tuple[Incomplete, Incomplete], tuple[Incomplete, Incomplete]]: ...
+def amplitudes_to_vector_ea(r1: _ArrayLike, r2: _ArrayLike, kshift: int, kconserv: _ArrayLike) -> _Array: ...
+def vector_to_amplitudes_ea(vector: _ArrayLike, kshift: int, nkpts: int, nmo: int | Sequence[int], nocc: int | Sequence[int], kconserv: _ArrayLike) -> tuple[tuple[Incomplete, Incomplete], tuple[_Array, Incomplete, Incomplete, _Array]]: ...
+def eaccsd_matvec(eom: Incomplete, vector: _ArrayLike, kshift: int, imds: Incomplete = ..., diag: _ArrayLike | None = ...) -> _Array: ...
+def eaccsd_diag(eom: Incomplete, kshift: int, imds: Incomplete = ...) -> _Array: ...
+def mask_frozen_ea(eom: Incomplete, vector: _ArrayLike, kshift: int, const: Incomplete = ...) -> Incomplete: ...
+
+class EOMIP(pyscf.pbc.cc.eom_kccsd_ghf.EOMIP):
+    kpts: Incomplete
+    def __init__(self, cc: pyscf.cc.ccsd.CCSDBase) -> None: ...
+    def get_init_guess(self, kshift: int, nroots: int = ..., koopmans: bool = ..., diag: _ArrayLike | None = ...) -> list[Any]: ...
+    def gen_matvec(self, kshift: int, imds: Incomplete = ..., left: bool = ..., **kwargs: Any) -> tuple[Incomplete, _Array]: ...
+    def vector_to_amplitudes(self, vector: _ArrayLike, kshift: int, nkpts: int | None = ..., nmo: int | Sequence[int] | None = ..., nocc: int | Sequence[int] | None = ..., kconserv: _ArrayLike | None = ...) -> tuple[tuple[Incomplete, Incomplete], tuple[_Array, Incomplete, Incomplete, _Array]]: ...
+    def amplitudes_to_vector(self, r1: _ArrayLike, r2: _ArrayLike, kshift: int, kconserv: _ArrayLike | None = ...) -> _Array: ...
+    def vector_size(self) -> Incomplete: ...
+    def make_imds(self, eris: Incomplete = ..., t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ...) -> Incomplete: ...
+    def get_diag(self, kshift: int, imds: Incomplete = ...) -> _Array: ...
+    def matvec(self, vector: _ArrayLike, kshift: int, imds: Incomplete = ..., diag: _ArrayLike | None = ...) -> _Array: ...
+    def get_padding_k_idx(self, cc: pyscf.cc.ccsd.CCSDBase) -> tuple[tuple[Incomplete, Incomplete], tuple[Incomplete, Incomplete]]: ...
+    def mask_frozen(self, vector: _ArrayLike, kshift: int, const: Incomplete = ...) -> Incomplete: ...
+
+class EOMEA(pyscf.pbc.cc.eom_kccsd_ghf.EOMEA):
+    kpts: Incomplete
+    def __init__(self, cc: pyscf.cc.ccsd.CCSDBase) -> None: ...
+    def get_init_guess(self, kshift: int, nroots: int = ..., koopmans: bool = ..., diag: _ArrayLike | None = ...) -> list[Any]: ...
+    def vector_to_amplitudes(self, vector: _ArrayLike, kshift: int, nkpts: int | None = ..., nmo: int | Sequence[int] | None = ..., nocc: int | Sequence[int] | None = ..., kconserv: _ArrayLike | None = ...) -> tuple[tuple[Incomplete, Incomplete], tuple[_Array, Incomplete, Incomplete, _Array]]: ...
+    def amplitudes_to_vector(self, r1: _ArrayLike, r2: _ArrayLike, kshift: int, kconserv: _ArrayLike | None = ...) -> _Array: ...
+    def vector_size(self) -> Incomplete: ...
+    def make_imds(self, eris: Incomplete = ..., t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ...) -> Incomplete: ...
+    def get_diag(self, kshift: int, imds: Incomplete = ...) -> _Array: ...
+    def matvec(self, vector: _ArrayLike, kshift: int, imds: Incomplete = ..., diag: _ArrayLike | None = ...) -> _Array: ...
+    def get_padding_k_idx(self, cc: pyscf.cc.ccsd.CCSDBase) -> tuple[tuple[Incomplete, Incomplete], tuple[Incomplete, Incomplete]]: ...
+    def mask_frozen(self, vector: _ArrayLike, kshift: int, const: Incomplete = ...) -> Incomplete: ...
+
+class _IMDS:
+    made_ee_imds: Incomplete
+    made_ea_imds: Incomplete
+    made_ip_imds: Incomplete
+    _made_shared: Incomplete
+    eris: Incomplete
+    t2: Incomplete
+    t1: Incomplete
+    stdout: Incomplete
+    kconserv: Incomplete
+    verbose: Incomplete
+    _cc: Incomplete
+    WOVov: Incomplete
+    WovOV: Incomplete
+    WOVOV: _Array
+    Wovov: _Array
+    Woovv: Incomplete
+    WooVV: Incomplete
+    WOOvv: Incomplete
+    WOOVV: Incomplete
+    Wovvo: Incomplete
+    WovVO: Incomplete
+    WOVvo: Incomplete
+    WOVVO: Incomplete
+    Fov: Incomplete
+    FOV: Incomplete
+    Fvv: Incomplete
+    FVV: Incomplete
+    Foo: Incomplete
+    FOO: Incomplete
+    Woovo: Incomplete
+    WooVO: Incomplete
+    WOOvo: Incomplete
+    WOOVO: Incomplete
+    Wooov: Incomplete
+    WooOV: Incomplete
+    WOOov: Incomplete
+    WOOOV: Incomplete
+    Woooo: Incomplete
+    WooOO: Incomplete
+    WOOOO: Incomplete
+    Wvvvo: Incomplete
+    WvvVO: Incomplete
+    WVVvo: Incomplete
+    WVVVO: Incomplete
+    Wvvvv: Incomplete
+    WvvVV: Incomplete
+    WVVVV: Incomplete
+    Wvvov: Incomplete
+    WvvOV: Incomplete
+    WVVov: Incomplete
+    WVVOV: Incomplete
+    def __init__(self, cc: pyscf.cc.ccsd.CCSDBase, eris: Incomplete = ..., t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ...) -> None: ...
+    def _make_shared(self) -> Self: ...
+    def make_ip(self) -> Self: ...
+    def make_ea(self) -> Self: ...
+    def make_ee(self) -> Incomplete: ...
+    def get_Wvvvv(self, ka: Incomplete, kb: Incomplete, kc: Incomplete) -> tuple[Incomplete, Incomplete, Incomplete]: ...

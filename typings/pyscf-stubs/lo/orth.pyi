@@ -1,0 +1,29 @@
+# Generated statically by tools/static_stubs.py from PySCF 2.15.0. Do not edit:
+# put corrections in tools/stub_overrides.toml and generate again.
+
+from typing import Any
+from _typeshed import Incomplete
+from numpy.typing import NDArray
+from typing_extensions import TypeAlias
+import pyscf.gto.mole
+
+from pyscf.lib import parameters as _parameters_param
+from pyscf.lib import logger as logger
+from pyscf import gto as gto
+
+_Array: TypeAlias = NDArray[Any]
+
+param = _parameters_param
+REF_BASIS: str
+PROJECT_ECP_BASIS: bool
+def lowdin(s: Incomplete) -> Incomplete: ...
+def schmidt(s: Incomplete) -> _Array: ...
+def vec_lowdin(c: Incomplete, s: Incomplete = ...) -> Incomplete: ...
+def vec_schmidt(c: Incomplete, s: Incomplete = ...) -> Incomplete: ...
+def weight_orth(s: Incomplete, weight: Incomplete) -> Incomplete: ...
+def pre_orth_ao(mol: pyscf.gto.mole.MoleBase, method: Incomplete = ...) -> _Array: ...
+restore_ao_character = pre_orth_ao
+def project_to_atomic_orbitals(mol: pyscf.gto.mole.MoleBase, ref_basis: Incomplete) -> _Array: ...
+pre_orth_project_ano = project_to_atomic_orbitals
+def pre_orth_ao_atm_scf(mol: pyscf.gto.mole.MoleBase) -> _Array: ...
+def orth_ao(mf_or_mol: Incomplete, method: str = ..., pre_orth_ao: Incomplete = ..., s: Incomplete = ..., adjust_phase: bool = ...) -> Incomplete: ...

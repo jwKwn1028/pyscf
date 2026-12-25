@@ -1,0 +1,96 @@
+# Generated statically by tools/static_stubs.py from PySCF 2.15.0. Do not edit:
+# put corrections in tools/stub_overrides.toml and generate again.
+
+from typing import Any, Sequence
+from _typeshed import Incomplete
+from numpy.typing import ArrayLike, NDArray
+from typing_extensions import Self, TypeAlias
+import pyscf.cc.ccsd
+import pyscf.cc.rccsdt
+import pyscf.gto.mole
+import pyscf.scf.hf
+
+from pyscf import lib as lib
+from pyscf.lib import logger as logger
+from pyscf.cc import rccsdt as rccsdt
+from pyscf.cc.rccsdt import _einsum as _einsum
+from pyscf.cc.rccsdt import t3_spin_summation_inplace_ as t3_spin_summation_inplace_
+from pyscf.cc.rccsdt import symmetrize_tamps_tri_ as symmetrize_tamps_tri_
+from pyscf.cc.rccsdt import purify_tamps_tri_ as purify_tamps_tri_
+from pyscf.cc.rccsdt import update_t1_fock_eris as update_t1_fock_eris
+from pyscf.cc.rccsdt import intermediates_t1t2 as intermediates_t1t2
+from pyscf.cc.rccsdt import compute_r1r2 as compute_r1r2
+from pyscf.cc.rccsdt import r1r2_divide_e_ as r1r2_divide_e_
+from pyscf.cc.rccsdt import intermediates_t3 as intermediates_t3
+from pyscf.cc.rccsdt import kernel as kernel
+from pyscf.cc.rccsdt import _PhysicistsERIs as _PhysicistsERIs
+from pyscf.cc.rccsdt import format_size as format_size
+from pyscf.cc.rccsdt_highm import t3_spin_summation as t3_spin_summation
+from pyscf.cc.rccsdt_highm import t3_perm_symmetrize_inplace_ as t3_perm_symmetrize_inplace_
+from pyscf.cc.rccsdt_highm import purify_tamps_ as purify_tamps_
+from pyscf.cc.rccsdt_highm import r1r2_add_t3_ as r1r2_add_t3_
+from pyscf.cc.rccsdt_highm import intermediates_t3_add_t3 as intermediates_t3_add_t3
+from pyscf.cc.rccsdt_highm import compute_r3 as compute_r3
+from pyscf.cc.rccsdt_highm import r3_divide_e_ as r3_divide_e_
+
+_Array: TypeAlias = NDArray[Any]
+_ArrayLike: TypeAlias = ArrayLike
+
+_libccsdt: Incomplete
+def t4_spin_summation_inplace_(A: Incomplete, nocc4: Incomplete, nvir: int, pattern: Incomplete, alpha: Incomplete = ..., beta: Incomplete = ...) -> Incomplete: ...
+def t4_project_1_minus_p4_p31_inplace_(A: Incomplete, nocc4: Incomplete, nvir: int, alpha: Incomplete = ..., beta: Incomplete = ...) -> Incomplete: ...
+def t4_add_(t4: Incomplete, r4: Incomplete, nocc4: Incomplete, nvir: int) -> Incomplete: ...
+def unpack_t4_tri2block_(t4: Incomplete, t4_blk: Incomplete, map_: Incomplete, mask: Incomplete, i0: Incomplete, i1: Incomplete, j0: Incomplete, j1: Incomplete, k0: Incomplete, k1: Incomplete, l0: Incomplete, l1: _ArrayLike, nocc: int | Sequence[int], nvir: int, blk_i: Incomplete, blk_j: Incomplete, blk_k: Incomplete, blk_l: Incomplete) -> _Array: ...
+def unpack_t4_tri2block_triples_(t4: Incomplete, t4_blk: Incomplete, map_: Incomplete, mask: Incomplete, i0: Incomplete, i1: Incomplete, j0: Incomplete, j1: Incomplete, k0: Incomplete, k1: Incomplete, l0: Incomplete, l1: _ArrayLike, nocc: int | Sequence[int], nvir: int, blk_i: Incomplete, blk_j: Incomplete, blk_k: Incomplete, blk_l: Incomplete) -> _Array: ...
+def accumulate_t4_block2tri_(t4: Incomplete, t4_blk: Incomplete, map_: Incomplete, i0: Incomplete, i1: Incomplete, j0: Incomplete, j1: Incomplete, k0: Incomplete, k1: Incomplete, l0: Incomplete, l1: _ArrayLike, nocc: int | Sequence[int], nvir: int, blk_i: Incomplete, blk_j: Incomplete, blk_k: Incomplete, blk_l: Incomplete, alpha: Incomplete, beta: Incomplete) -> _Array: ...
+def r4_tri_divide_e_(mycc: pyscf.cc.ccsd.CCSDBase, r4: Incomplete, mo_energy: _ArrayLike) -> Incomplete: ...
+def _unpack_t4_(mycc: pyscf.cc.ccsd.CCSDBase, t4: Incomplete, t4_blk: Incomplete, i0: Incomplete, i1: Incomplete, j0: Incomplete, j1: Incomplete, k0: Incomplete, k1: Incomplete, l0: Incomplete, l1: _ArrayLike, blksize0: Incomplete = ..., blksize1: Incomplete = ..., blksize2: Incomplete = ..., blksize3: Incomplete = ...) -> Incomplete: ...
+def _unpack_t4_triples_(mycc: pyscf.cc.ccsd.CCSDBase, t4: Incomplete, t4_blk: Incomplete, i0: Incomplete, i1: Incomplete, j0: Incomplete, j1: Incomplete, k0: Incomplete, k1: Incomplete, l0: Incomplete, l1: _ArrayLike, blksize0: Incomplete = ..., blksize1: Incomplete = ..., blksize2: Incomplete = ..., blksize3: Incomplete = ...) -> Incomplete: ...
+def _accumulate_t4_(mycc: pyscf.cc.ccsd.CCSDBase, t4: Incomplete, t4_blk: Incomplete, i0: Incomplete, i1: Incomplete, j0: Incomplete, j1: Incomplete, k0: Incomplete, k1: Incomplete, l0: Incomplete, l1: _ArrayLike, blksize0: Incomplete = ..., blksize1: Incomplete = ..., blksize2: Incomplete = ..., blksize3: Incomplete = ..., alpha: Incomplete = ..., beta: Incomplete = ...) -> Incomplete: ...
+def r2_add_t4_tri_(mycc: pyscf.cc.ccsd.CCSDBase, imds: Incomplete, r2: _ArrayLike, t4: Incomplete) -> Incomplete: ...
+def r3_add_t4_tri_(mycc: pyscf.cc.ccsd.CCSDBase, imds: Incomplete, r3: Incomplete, t4: Incomplete) -> Incomplete: ...
+def intermediates_t4_tri(mycc: pyscf.cc.ccsd.CCSDBase, imds: Incomplete, t2: _ArrayLike, t3: Incomplete, t4: Incomplete) -> Incomplete: ...
+def compute_r4_tri(mycc: pyscf.cc.ccsd.CCSDBase, imds: Incomplete, t2: _ArrayLike, t3: Incomplete, t4: Incomplete) -> _Array: ...
+def r4_tri_divide_e_py_(mycc: pyscf.cc.ccsd.CCSDBase, r4: Incomplete, mo_energy: _ArrayLike) -> Incomplete: ...
+def update_amps_rccsdtq_tri_(mycc: pyscf.cc.ccsd.CCSDBase, tamps: Incomplete, eris: Incomplete) -> list[Any]: ...
+def memory_estimate_log_rccsdtq(mycc: pyscf.cc.ccsd.CCSDBase) -> Incomplete: ...
+def dump_chk(mycc: pyscf.cc.ccsd.CCSDBase, tamps: Incomplete = ..., frozen: int | Sequence[Any] | _Array | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ...) -> Incomplete: ...
+
+class RCCSDTQ(pyscf.cc.rccsdt.RCCSDT):
+    cc_order: Incomplete
+    do_diis_max_t: Incomplete
+    blksize: Incomplete
+    tamps: Incomplete
+    tri2block_map: Incomplete
+    tri2block_mask: Incomplete
+    tri2block_tp: Incomplete
+    @property
+    def t4(self) -> Incomplete: ...
+    @t4.setter
+    def t4(self, value: Incomplete) -> None: ...
+    def __init__(self, mf: pyscf.scf.hf.SCF, frozen: int | Sequence[Any] | _Array | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ...) -> None: ...
+    def kernel(self, tamps: Incomplete = ..., eris: Incomplete = ...) -> tuple[Incomplete, Incomplete]: ...
+    def ccsdtq(self, tamps: Incomplete = ..., eris: Incomplete = ...) -> tuple[Incomplete, Incomplete]: ...
+    def memory_estimate_log(self) -> Incomplete: ...
+    def update_amps_(self, tamps: Incomplete, eris: Incomplete) -> list[Any]: ...
+    def dump_chk(self, tamps: Incomplete = ..., frozen: int | Sequence[Any] | _Array | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ...) -> Incomplete: ...
+    def reset(self, mol: pyscf.gto.mole.MoleBase | None = ...) -> Self: ...
+    def ccsd(self, t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ..., eris: Incomplete = ...) -> tuple[Incomplete, Incomplete, Incomplete]: ...
+
+class _IMDS:
+    W_vvvvoo: Incomplete
+    W_vvoooo: Incomplete
+    W_ooooov: Incomplete
+    W_ovovvo: Incomplete
+    W_oovvvo: Incomplete
+    W_vvvv: Incomplete
+    W_vvvo: Incomplete
+    W_vooo: Incomplete
+    W_ovov: Incomplete
+    W_ovvo: Incomplete
+    W_oooo: Incomplete
+    F_vv: Incomplete
+    F_oo: Incomplete
+    t1_eris: Incomplete
+    t1_fock: Incomplete
+    def __init__(self) -> None: ...

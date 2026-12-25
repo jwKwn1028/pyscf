@@ -1,0 +1,19 @@
+# Generated statically by tools/static_stubs.py from PySCF 2.15.0. Do not edit:
+# put corrections in tools/stub_overrides.toml and generate again.
+
+from typing import Any
+from _typeshed import Incomplete
+
+optimize_contraction: Incomplete
+remove_zero: Incomplete
+DISABLE_EVAL: bool
+MAXL: int
+SPDF: str
+MAPSPDF: Incomplete
+COMMENT_KEYWORDS: str
+def parse(string: Incomplete, optimize: bool = ...) -> Incomplete: ...
+def load(basisfile: Incomplete, symb: Incomplete, optimize: bool = ...) -> Incomplete: ...
+def search_seg(basisfile: Incomplete, symb: Incomplete) -> list[Any]: ...
+def _parse(raw_basis: Incomplete, optimize: bool = ...) -> Incomplete: ...
+def parse_ecp(string: Incomplete) -> list[Any]: ...
+def _parse_ecp(raw_ecp: Incomplete) -> list[Any]: ...

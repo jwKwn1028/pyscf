@@ -1,0 +1,19 @@
+# Generated statically by tools/static_stubs.py from PySCF 2.15.0. Do not edit:
+# put corrections in tools/stub_overrides.toml and generate again.
+
+from typing import Any
+from _typeshed import Incomplete
+
+from pyscf.lib.exceptions import BasisNotFoundError as BasisNotFoundError
+from pyscf.gto.basis import parse_nwchem as parse_nwchem
+from pyscf.gto.basis.parse_nwchem import _search_basis_block as _search_basis_block
+
+DISABLE_EVAL: bool
+MAXL: int
+def parse(string: Incomplete, symb: Incomplete = ..., optimize: bool = ...) -> list[Any]: ...
+def load(basisfile: Incomplete, symb: Incomplete, optimize: bool = ...) -> list[Any]: ...
+def _to_MOLOPT_name(basis_name: Incomplete) -> Incomplete: ...
+def _load_MOLOPT(basis_name: Incomplete, symb: Incomplete, basis_dir: Incomplete, optimize: bool = ...) -> list[Any]: ...
+def _parse(blines: Incomplete, optimize: bool = ...) -> list[Any]: ...
+BASIS_SET_DELIMITER: Incomplete
+def search_seg(basisfile: Incomplete, symb: Incomplete) -> list[Any]: ...

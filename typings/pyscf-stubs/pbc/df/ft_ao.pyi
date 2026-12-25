@@ -1,0 +1,83 @@
+# Generated statically by tools/static_stubs.py from PySCF 2.15.0. Do not edit:
+# put corrections in tools/stub_overrides.toml and generate again.
+
+from typing import Any, Sequence
+from _typeshed import Incomplete
+from numpy.typing import ArrayLike, NDArray
+from typing_extensions import Self, TypeAlias
+import pyscf.gto.mole
+import pyscf.lib.logger
+import pyscf.pbc.gto.cell
+import pyscf.pbc.lib.kpts
+
+from pyscf import lib as lib
+from pyscf import gto as gto
+from pyscf.lib import logger as logger
+from pyscf.pbc import gto as _gto_pbcgto
+from pyscf.gto.ft_ao import ft_ao as _ft_ao_mol_ft_ao
+from pyscf.pbc.tools import k2gamma as k2gamma
+from pyscf.pbc.tools import pbc as _pbc_pbctools
+from pyscf.pbc.lib.kpts_helper import is_zero as is_zero
+from pyscf.pbc.lib.kpts_helper import is_zero as _is_zero_gamma_point
+
+_Array: TypeAlias = NDArray[Any]
+_ArrayLike: TypeAlias = ArrayLike
+
+pbcgto = _gto_pbcgto
+mol_ft_ao = _ft_ao_mol_ft_ao
+pbctools = _pbc_pbctools
+gamma_point = _is_zero_gamma_point
+RCUT_THRESHOLD: float
+KECUT_THRESHOLD: float
+STEEP_BASIS: int
+LOCAL_BASIS: int
+SMOOTH_BASIS: int
+libpbc: Incomplete
+def ft_aopair(cell: pyscf.pbc.gto.cell.Cell, Gv: Incomplete, shls_slice: Sequence[int] | None = ..., aosym: str = ..., b: Incomplete = ..., gxyz: Incomplete = ..., Gvbase: Incomplete = ..., kpti_kptj: Incomplete = ..., q: Incomplete = ..., intor: str = ..., comp: int = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> Incomplete: ...
+def ft_aopair_kpts(cell: pyscf.pbc.gto.cell.Cell, Gv: Incomplete, shls_slice: Sequence[int] | None = ..., aosym: str = ..., b: Incomplete = ..., gxyz: Incomplete = ..., Gvbase: Incomplete = ..., q: Incomplete = ..., kptjs: Incomplete = ..., intor: str = ..., comp: int = ..., bvk_kmesh: Incomplete = ..., out: _Array | None = ...) -> Incomplete: ...
+def ft_ao(mol: pyscf.gto.mole.MoleBase, Gv: Incomplete, shls_slice: Sequence[int] | None = ..., b: Incomplete = ..., gxyz: Incomplete = ..., Gvbase: Incomplete = ..., kpt: _ArrayLike = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> _Array: ...
+def gen_ft_kernel(supmol: Incomplete, aosym: str = ..., intor: str = ..., comp: int = ..., return_complex: bool = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> Incomplete: ...
+def estimate_rcut(cell: pyscf.pbc.gto.cell.Cell, precision: float | None = ...) -> Incomplete: ...
+
+class _RangeSeparatedCell(pyscf.pbc.gto.cell.Cell):
+    sh_loc: Incomplete
+    bas_type: Incomplete
+    bas_map: Incomplete
+    ref_cell: Incomplete
+    pseudo: str | dict[Any, Any] | None
+    def __init__(self) -> None: ...
+    @classmethod
+    def from_cell(cls, cell: pyscf.pbc.gto.cell.Cell, ke_cut_threshold: Incomplete = ..., rcut_threshold: Incomplete = ..., in_rsjk: bool = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> pyscf.pbc.gto.cell.Cell: ...
+    @staticmethod
+    def _reverse_bas_map(bas_map: Incomplete) -> _Array: ...
+    def smooth_basis_cell(self) -> pyscf.pbc.gto.cell.Cell: ...
+    def compact_basis_cell(self) -> Self: ...
+    def merge_diffused_block(self, aosym: str = ...) -> Incomplete: ...
+    def recontract(self, dim: Incomplete = ...) -> Incomplete: ...
+    def recontract_1d(self, vec: Incomplete) -> Incomplete: ...
+    def get_ao_type(self) -> _Array: ...
+    def decontract_basis(self, to_cart: bool = ..., aggregate: bool = ...) -> tuple[Incomplete, Incomplete]: ...
+
+class ExtendedMole(pyscf.gto.mole.Mole):
+    precision: Incomplete
+    bas_mask: Incomplete
+    seg2sh: Incomplete
+    seg_loc: Incomplete
+    bvkmesh_Ls: Incomplete
+    Ls: Incomplete
+    bvk_kmesh: Incomplete
+    rs_cell: Incomplete
+    def __init__(self) -> None: ...
+    @property
+    def sh_loc(self) -> Incomplete: ...
+    @property
+    def bas_map(self) -> Incomplete: ...
+    @classmethod
+    def from_cell(cls, cell: pyscf.pbc.gto.cell.Cell, kmesh: Incomplete, rcut: float | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> Incomplete: ...
+    def strip_basis(self, rcut: float) -> Self: ...
+    def get_ovlp_mask(self, cutoff: float | None = ...) -> bool: ...
+    @staticmethod
+    def bas_mask_to_segment(rs_cell: Incomplete, bas_mask: Incomplete, verbose: int | pyscf.lib.logger.Logger | None = ...) -> tuple[_Array, _Array]: ...
+    def bas_type_to_indices(self, type_code: Incomplete = ...) -> Incomplete: ...
+    def gen_ft_kernel(self, aosym: str = ..., intor: str = ..., comp: int = ..., return_complex: bool = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> Incomplete: ...
+    def _build_symmetry(self, *args: Any, **kwargs: Any) -> Self: ...

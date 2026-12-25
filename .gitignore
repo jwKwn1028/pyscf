@@ -90,4 +90,4 @@ tmp/
 # mypy
 .mypy_cache/
 
-pyscf-stubs/*.zip
+note.md

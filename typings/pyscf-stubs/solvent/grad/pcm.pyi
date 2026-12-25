@@ -1,0 +1,39 @@
+# Generated statically by tools/static_stubs.py from PySCF 2.15.0. Do not edit:
+# put corrections in tools/stub_overrides.toml and generate again.
+
+from typing import Any, Sequence
+from _typeshed import Incomplete
+from numpy.typing import ArrayLike, NDArray
+from typing_extensions import TypeAlias
+
+from pyscf import lib as lib
+from pyscf.lib import logger as logger
+from pyscf import gto as gto
+from pyscf import df as df
+from pyscf.solvent.pcm import PI as PI
+from pyscf.solvent.pcm import switch_h as switch_h
+from pyscf.solvent.pcm import PCM as PCM
+from pyscf.grad import rhf as _rhf_rhf_grad
+
+_Array: TypeAlias = NDArray[Any]
+_ArrayLike: TypeAlias = ArrayLike
+
+rhf_grad = _rhf_rhf_grad
+def grad_switch_h(x: Incomplete) -> Incomplete: ...
+def get_dF_dA(surface: Incomplete, surface_discretization_method: str = ...) -> tuple[_Array, _Array]: ...
+def get_dD_dS(surface: Incomplete, dF: Incomplete, with_S: bool = ..., with_D: bool = ...) -> tuple[Incomplete, _Array, _Array]: ...
+def grad_nuc(pcmobj: Incomplete, dm: _ArrayLike, q_sym: Incomplete = ...) -> _Array: ...
+def grad_qv(pcmobj: Incomplete, dm: _ArrayLike, q_sym: Incomplete = ...) -> _Array: ...
+def grad_solver(pcmobj: Incomplete, dm: _ArrayLike) -> _Array: ...
+def make_grad_object(base_method: Incomplete) -> WithSolventGrad: ...
+
+class WithSolventGrad:
+    _keys: set[Any]
+    de_solute: Incomplete
+    de_solvent: Incomplete
+    de: Incomplete
+    def __init__(self, grad_method: Incomplete) -> None: ...
+    def undo_solvent(self) -> Incomplete: ...
+    def to_gpu(self) -> Incomplete: ...
+    def kernel(self, *args: Any, dm: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ..., **kwargs: Any) -> Incomplete: ...
+    def _finalize(self) -> None: ...

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyscf-stubs"
+version = "2.15.0"
+description = "PEP 561 type stubs for PySCF"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Typing :: Stubs Only",
+]
+dependencies = [
+  "numpy>=1.20",
+  "typing-extensions>=4.0",
+]
+
+[tool.setuptools]
+packages = ["pyscf-stubs"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"*" = ["*.pyi", "**/*.pyi", "py.typed"]

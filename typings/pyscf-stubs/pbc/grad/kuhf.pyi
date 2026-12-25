@@ -1,0 +1,33 @@
+# Generated statically by tools/static_stubs.py from PySCF 2.15.0. Do not edit:
+# put corrections in tools/stub_overrides.toml and generate again.
+
+from typing import Any, Sequence
+from _typeshed import Incomplete
+from numpy.typing import ArrayLike, NDArray
+from typing_extensions import Self, TypeAlias
+import pyscf.grad.rhf
+import pyscf.pbc.grad.krhf
+import pyscf.pbc.gto.cell
+import pyscf.pbc.lib.kpts
+
+from pyscf.lib import logger as logger
+from pyscf.pbc.grad import krhf as _krhf_krhf_grad
+from pyscf.pbc import gto as gto
+from pyscf.pbc.gto.pseudo import pp_int as pp_int
+
+_Array: TypeAlias = NDArray[Any]
+_ArrayLike: TypeAlias = ArrayLike
+
+krhf_grad = _krhf_krhf_grad
+def grad_elec(mf_grad: pyscf.grad.rhf.GradientsBase, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ...) -> Incomplete: ...
+def get_veff(mf_grad: pyscf.grad.rhf.GradientsBase, dm: _ArrayLike, kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints) -> Incomplete: ...
+def make_rdm1e(mo_energy: _ArrayLike, mo_coeff: _ArrayLike, mo_occ: _ArrayLike) -> _Array: ...
+
+class Gradients(pyscf.pbc.grad.krhf.GradientsBase):
+    def get_veff(self, dm: _ArrayLike | None = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ...) -> Incomplete: ...
+    def make_rdm1e(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ...) -> _Array: ...
+    def grad_elec(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ...) -> Incomplete: ...
+    def extra_force(self, atom_id: Incomplete, envs: Incomplete) -> Incomplete: ...
+    def _finalize(self) -> None: ...
+    def kernel(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ...) -> Incomplete: ...
+    def reset(self, cell: pyscf.pbc.gto.cell.Cell | None = ...) -> Self: ...

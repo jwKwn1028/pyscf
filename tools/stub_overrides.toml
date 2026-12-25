@@ -1,0 +1,1011 @@
+# Hand-verified type overrides from reading PySCF 2.15.0 source code.
+# Applied automatically by both `tools/gen_stubs.py generate --static` and runtime `generate`.
+#
+# Format:
+#   ["pyscf.module"]
+#   __imports__ = ["import pyscf.other.module"]
+#   func_name = "def func_name(...) -> ...: ..."
+#
+#   ["pyscf.module".ClassName]
+#   attr_name = "attr_name: ..."
+#   meth_name = "def meth_name(self, ...) -> ...: ..."
+
+# ==============================================================================
+# Top-level pyscf
+# ==============================================================================
+
+["pyscf"]
+__imports__ = ["import pyscf.gto.mole", "import pyscf.pbc.gto.cell"]
+DEBUG = "DEBUG: bool"
+M = """@overload
+def M(*, a: None = ..., **kwargs: Any) -> pyscf.gto.mole.Mole: ...
+@overload
+def M(*, a: Incomplete, **kwargs: Any) -> pyscf.pbc.gto.cell.Cell: ..."""
+
+# ==============================================================================
+# pyscf.lib
+# ==============================================================================
+
+["pyscf.lib.misc"]
+num_threads = "def num_threads(n: int | None = ...) -> int: ..."
+current_memory = "def current_memory() -> tuple[float, float]: ..."
+
+["pyscf.lib.misc".StreamObject]
+verbose = "verbose: int"
+check_sanity = "def check_sanity(self) -> Self: ..."
+copy = "def copy(self) -> Self: ..."
+
+["pyscf.lib.misc".GradScanner]
+e_tot = """@property
+def e_tot(self) -> float: ...
+@e_tot.setter
+def e_tot(self, value: Incomplete) -> None: ..."""
+converged = """@property
+def converged(self) -> bool: ..."""
+
+["pyscf.lib.logger"]
+DEBUG4 = "DEBUG4: int"
+DEBUG3 = "DEBUG3: int"
+DEBUG2 = "DEBUG2: int"
+DEBUG1 = "DEBUG1: int"
+DEBUG = "DEBUG: int"
+INFO = "INFO: int"
+NOTE = "NOTE: int"
+NOTICE = "NOTICE: int"
+WARN = "WARN: int"
+WARNING = "WARNING: int"
+ERR = "ERR: int"
+ERROR = "ERROR: int"
+QUIET = "QUIET: int"
+CRIT = "CRIT: int"
+ALERT = "ALERT: int"
+PANIC = "PANIC: int"
+TIMER_LEVEL = "TIMER_LEVEL: int"
+init_timer = "def init_timer() -> tuple[float, float]: ..."
+timer = "def timer(rec: Incomplete, msg: str, cpu0: float | None = ..., wall0: float | None = ...) -> tuple[float, float]: ..."
+timer_debug1 = "def timer_debug1(rec: Incomplete, msg: str, cpu0: float | None = ..., wall0: float | None = ...) -> tuple[float, float]: ..."
+new_logger = "def new_logger(rec: Incomplete = ..., verbose: int | Logger | None = ...) -> Logger: ..."
+
+["pyscf.lib.logger".Logger]
+init_timer = "def init_timer(self) -> tuple[float, float]: ..."
+timer = "def timer(self, msg: str, cpu0: float | None = ..., wall0: float | None = ...) -> tuple[float, float]: ..."
+timer_debug1 = "def timer_debug1(self, msg: str, cpu0: float | None = ..., wall0: float | None = ...) -> tuple[float, float]: ..."
+
+["pyscf.lib.chkfile"]
+dump = "def dump(chkfile: str, key: str, value: Incomplete) -> None: ..."
+
+["pyscf.lib.diis".DIIS]
+get_num_vec = "def get_num_vec(self) -> int: ..."
+update = "def update(self, x: _ArrayLike, xerr: _ArrayLike | None = ...) -> _Array: ..."
+
+# ==============================================================================
+# pyscf.gto
+# ==============================================================================
+
+["pyscf.gto.mole"]
+__imports__ = [
+    "import pyscf.cc.ccsd",
+    "import pyscf.ci.cisd",
+    "import pyscf.dft.dks",
+    "import pyscf.dft.gks",
+    "import pyscf.dft.rks",
+    "import pyscf.dft.roks",
+    "import pyscf.dft.uks",
+    "import pyscf.lib.logger",
+    "import pyscf.mcscf.casci",
+    "import pyscf.mcscf.mc1step",
+    "import pyscf.mp.mp2",
+    "import pyscf.scf.dhf",
+    "import pyscf.scf.ghf",
+    "import pyscf.scf.hf",
+    "import pyscf.scf.rohf",
+    "import pyscf.scf.uhf",
+    "import pyscf.tdscf.rhf",
+]
+inter_distance = "def inter_distance(mol: MoleBase, coords: _ArrayLike | None = ...) -> _Array: ..."
+format_atom = "def format_atom(atoms: Incomplete, origin: Incomplete = ..., axes: _ArrayLike | None = ..., unit: Incomplete = ...) -> list[Any]: ..."
+tot_electrons = "def tot_electrons(mol: MoleBase) -> int: ..."
+classical_coulomb_energy = "def classical_coulomb_energy(mol: MoleBase, charges: _ArrayLike | None = ..., coords: _ArrayLike | None = ...) -> float: ..."
+dumps = "def dumps(mol: MoleBase) -> str: ..."
+intor_cross = "def intor_cross(intor: str, mol1: MoleBase, mol2: MoleBase, comp: int | None = ..., grids: _ArrayLike | None = ...) -> _Array: ..."
+
+["pyscf.gto.mole".MoleBase]
+spin = "spin: int"
+max_memory = "max_memory: float"
+_atm = "_atm: _Array"
+_bas = "_bas: _Array"
+_env = "_env: _Array"
+nelec = """@property
+def nelec(self) -> tuple[int, int]: ...
+@nelec.setter
+def nelec(self, value: Incomplete) -> None: ..."""
+nelectron = """@property
+def nelectron(self) -> int: ...
+@nelectron.setter
+def nelectron(self, value: Incomplete) -> None: ..."""
+multiplicity = """@property
+def multiplicity(self) -> int: ...
+@multiplicity.setter
+def multiplicity(self, value: Incomplete) -> None: ..."""
+enuc = """@property
+def enuc(self) -> float: ...
+@enuc.setter
+def enuc(self, value: Incomplete) -> None: ..."""
+nao = """@property
+def nao(self) -> int: ...
+@nao.setter
+def nao(self, value: Incomplete) -> None: ..."""
+omega = """@property
+def omega(self) -> float: ..."""
+build = "def build(self, dump_input: bool = ..., parse_arg: bool = ..., verbose: int | pyscf.lib.logger.Logger | None = ..., output: str | None = ..., max_memory: float | None = ..., atom: Incomplete = ..., basis: Incomplete = ..., unit: Incomplete = ..., nucmod: Incomplete = ..., ecp: Incomplete = ..., pseudo: Incomplete = ..., charge: int | None = ..., spin: int | None = ..., symmetry: Incomplete = ..., symmetry_subgroup: str | None = ..., cart: bool | None = ..., magmom: Incomplete = ...) -> Self: ..."
+kernel = "def kernel(self, dump_input: bool = ..., parse_arg: bool = ..., verbose: int | pyscf.lib.logger.Logger | None = ..., output: str | None = ..., max_memory: float | None = ..., atom: Incomplete = ..., basis: Incomplete = ..., unit: Incomplete = ..., nucmod: Incomplete = ..., ecp: Incomplete = ..., pseudo: Incomplete = ..., charge: int | None = ..., spin: int | None = ..., symmetry: Incomplete = ..., symmetry_subgroup: str | None = ..., cart: bool | None = ..., magmom: Incomplete = ...) -> Self: ..."
+set_geom_ = "def set_geom_(self, atoms_or_coords: Incomplete, unit: str | None = ..., symmetry: Incomplete = ..., inplace: bool = ...) -> Self: ..."
+has_ecp = "def has_ecp(self) -> bool: ..."
+atom_symbol = "def atom_symbol(self, atm_id: int) -> str: ..."
+atom_pure_symbol = "def atom_pure_symbol(self, atm_id: int) -> str: ..."
+atom_charge = "def atom_charge(self, atm_id: int) -> int: ..."
+atom_nelec_core = "def atom_nelec_core(self, atm_id: int) -> int: ..."
+atom_coords = "def atom_coords(self, unit: Incomplete = ...) -> _Array: ..."
+atom_shell_ids = "def atom_shell_ids(self, atm_id: int) -> _Array: ..."
+intor = "def intor(self, intor: str, comp: int | None = ..., hermi: int = ..., aosym: str = ..., out: _Array | None = ..., shls_slice: Sequence[int] | None = ..., grids: _ArrayLike | None = ...) -> _Array: ..."
+eval_gto = "def eval_gto(self, eval_name: str, coords: _ArrayLike, comp: int | None = ..., shls_slice: Sequence[int] | None = ..., non0tab: _ArrayLike | None = ..., ao_loc: _ArrayLike | None = ..., cutoff: float | None = ..., out: _Array | None = ...) -> _Array: ..."
+eval_ao = "def eval_ao(self, eval_name: str, coords: _ArrayLike, comp: int | None = ..., shls_slice: Sequence[int] | None = ..., non0tab: _ArrayLike | None = ..., ao_loc: _ArrayLike | None = ..., cutoff: float | None = ..., out: _Array | None = ...) -> _Array: ..."
+energy_nuc = "def energy_nuc(self, charges: _ArrayLike | None = ..., coords: _ArrayLike | None = ...) -> float: ..."
+get_enuc = "def get_enuc(self) -> float: ..."
+tot_electrons = "def tot_electrons(self) -> int: ..."
+dumps = "def dumps(self) -> str: ..."
+copy = "def copy(self, deep: bool = ...) -> Self: ..."
+format_atom = """@staticmethod
+def format_atom(atoms: Incomplete, origin: Incomplete = ..., axes: _ArrayLike | None = ..., unit: Incomplete = ...) -> list[Any]: ..."""
+
+["pyscf.gto.mole".Mole]
+# Convenience methods dispatched via Mole.__getattr__
+HF = "def HF(self, *args: Any, **kwargs: Any) -> pyscf.scf.hf.SCF: ..."
+RHF = "def RHF(self, *args: Any, **kwargs: Any) -> pyscf.scf.hf.RHF: ..."
+ROHF = "def ROHF(self, *args: Any, **kwargs: Any) -> pyscf.scf.rohf.ROHF: ..."
+UHF = "def UHF(self, *args: Any, **kwargs: Any) -> pyscf.scf.uhf.UHF: ..."
+GHF = "def GHF(self, *args: Any, **kwargs: Any) -> pyscf.scf.ghf.GHF: ..."
+DHF = "def DHF(self, *args: Any, **kwargs: Any) -> pyscf.scf.dhf.DHF: ..."
+KS = "def KS(self, *args: Any, **kwargs: Any) -> pyscf.dft.rks.RKS | pyscf.dft.uks.UKS: ..."
+RKS = "def RKS(self, *args: Any, **kwargs: Any) -> pyscf.dft.rks.RKS: ..."
+ROKS = "def ROKS(self, *args: Any, **kwargs: Any) -> pyscf.dft.roks.ROKS: ..."
+UKS = "def UKS(self, *args: Any, **kwargs: Any) -> pyscf.dft.uks.UKS: ..."
+GKS = "def GKS(self, *args: Any, **kwargs: Any) -> pyscf.dft.gks.GKS: ..."
+DKS = "def DKS(self, *args: Any, **kwargs: Any) -> pyscf.dft.dks.DKS: ..."
+MP2 = "def MP2(self, *args: Any, **kwargs: Any) -> pyscf.mp.mp2.MP2Base: ..."
+CCSD = "def CCSD(self, *args: Any, **kwargs: Any) -> pyscf.cc.ccsd.CCSDBase: ..."
+CISD = "def CISD(self, *args: Any, **kwargs: Any) -> pyscf.ci.cisd.CISD: ..."
+CASCI = "def CASCI(self, *args: Any, **kwargs: Any) -> pyscf.mcscf.casci.CASCI: ..."
+CASSCF = "def CASSCF(self, *args: Any, **kwargs: Any) -> pyscf.mcscf.mc1step.CASSCF: ..."
+TDA = "def TDA(self, *args: Any, **kwargs: Any) -> pyscf.tdscf.rhf.TDBase: ..."
+TDHF = "def TDHF(self, *args: Any, **kwargs: Any) -> pyscf.tdscf.rhf.TDBase: ..."
+TDDFT = "def TDDFT(self, *args: Any, **kwargs: Any) -> pyscf.tdscf.rhf.TDBase: ..."
+
+# ==============================================================================
+# pyscf.scf
+# ==============================================================================
+
+["pyscf.scf"]
+__imports__ = [
+    "import pyscf.dft.dks",
+    "import pyscf.dft.gks",
+    "import pyscf.dft.rks",
+    "import pyscf.dft.roks",
+    "import pyscf.dft.uks",
+    "import pyscf.gto.mole",
+    "import pyscf.scf.hf",
+]
+_SCF_T = "_SCF_T = TypeVar('_SCF_T', bound=pyscf.scf.hf.SCF)"
+sfx2c1e = "def sfx2c1e(mf: _SCF_T) -> _SCF_T: ..."
+density_fit = "def density_fit(mf: _SCF_T, auxbasis: Incomplete = ..., with_df: Incomplete = ..., only_dfj: bool = ...) -> _SCF_T: ..."
+newton = "def newton(mf: _SCF_T) -> _SCF_T: ..."
+KS = "def KS(mol: pyscf.gto.mole.MoleBase, *args: Any, **kwargs: Any) -> pyscf.dft.rks.RKS | pyscf.dft.uks.UKS: ..."
+RKS = "def RKS(mol: pyscf.gto.mole.MoleBase, *args: Any, **kwargs: Any) -> pyscf.dft.rks.RKS: ..."
+ROKS = "def ROKS(mol: pyscf.gto.mole.MoleBase, *args: Any, **kwargs: Any) -> pyscf.dft.roks.ROKS: ..."
+UKS = "def UKS(mol: pyscf.gto.mole.MoleBase, *args: Any, **kwargs: Any) -> pyscf.dft.uks.UKS: ..."
+GKS = "def GKS(mol: pyscf.gto.mole.MoleBase, *args: Any, **kwargs: Any) -> pyscf.dft.gks.GKS: ..."
+DKS = "def DKS(mol: pyscf.gto.mole.MoleBase, *args: Any, **kwargs: Any) -> pyscf.dft.dks.DKS: ..."
+
+["pyscf.scf.hf"]
+__imports__ = [
+    "import pyscf.dft.gks",
+    "import pyscf.dft.rks",
+    "import pyscf.dft.uks",
+    "import pyscf.gto.mole",
+    "import pyscf.lib.logger",
+    "import pyscf.scf.ghf",
+    "import pyscf.scf.uhf",
+]
+kernel = "def kernel(mf: SCF, conv_tol: float = ..., conv_tol_grad: float | None = ..., dump_chk: bool = ..., dm0: _ArrayLike | None = ..., callback: Callable[..., Any] | None = ..., conv_check: bool = ..., **kwargs: Any) -> tuple[bool, float, _Array, _Array, _Array]: ..."
+energy_elec = "def energy_elec(mf: SCF, dm: _ArrayLike | None = ..., h1e: _ArrayLike | None = ..., vhf: _ArrayLike | None = ...) -> tuple[float, float]: ..."
+energy_tot = "def energy_tot(mf: SCF, dm: _ArrayLike | None = ..., h1e: _ArrayLike | None = ..., vhf: _ArrayLike | None = ...) -> float: ..."
+get_hcore = "def get_hcore(mol: pyscf.gto.mole.MoleBase) -> _Array: ..."
+get_ovlp = "def get_ovlp(mol: pyscf.gto.mole.MoleBase) -> _Array: ..."
+get_jk = "def get_jk(mol: pyscf.gto.mole.MoleBase, dm: _ArrayLike, hermi: int = ..., vhfopt: Incomplete = ..., with_j: bool = ..., with_k: bool = ..., omega: float | None = ...) -> tuple[_Array, _Array]: ..."
+get_veff = "def get_veff(mol: pyscf.gto.mole.MoleBase, dm: _ArrayLike, dm_last: _ArrayLike = ..., vhf_last: _ArrayLike = ..., hermi: int = ..., vhfopt: Incomplete = ...) -> _Array: ..."
+get_fock = "def get_fock(mf: SCF, h1e: _ArrayLike | None = ..., s1e: _ArrayLike | None = ..., vhf: _ArrayLike | None = ..., dm: _ArrayLike | None = ..., cycle: int = ..., diis: Incomplete = ..., diis_start_cycle: int | None = ..., level_shift_factor: float | None = ..., damp_factor: float | None = ..., fock_last: _ArrayLike | None = ...) -> _Array: ..."
+get_grad = "def get_grad(mo_coeff: _ArrayLike, mo_occ: _ArrayLike, fock_ao: _ArrayLike) -> _Array: ..."
+level_shift = "def level_shift(s: _ArrayLike, d: _ArrayLike, f: _ArrayLike, factor: float) -> _Array: ..."
+damping = "def damping(f: _ArrayLike, f_prev: _ArrayLike, factor: float) -> _Array: ..."
+dip_moment = "def dip_moment(mol: pyscf.gto.mole.MoleBase, dm: _ArrayLike, unit: Incomplete = ..., origin: Incomplete = ..., verbose: int | pyscf.lib.logger.Logger = ..., **kwargs: Any) -> _Array: ..."
+quad_moment = "def quad_moment(mol: pyscf.gto.mole.MoleBase, dm: _ArrayLike, unit: Incomplete = ..., origin: Incomplete = ..., verbose: int | pyscf.lib.logger.Logger = ..., **kwargs: Any) -> _Array: ..."
+as_scanner = "def as_scanner(mf: SCF) -> SCF_Scanner: ..."
+
+["pyscf.scf.hf".SCF_Scanner]
+__call__ = "def __call__(self, mol_or_geom: Incomplete, **kwargs: Any) -> float: ..."
+
+["pyscf.scf.hf".SCF]
+e_tot = "e_tot: float"
+converged = "converged: bool"
+chkfile = "chkfile: str | bool | None"
+mo_energy = "mo_energy: Incomplete"
+mo_coeff = "mo_coeff: Incomplete"
+mo_occ = "mo_occ: Incomplete"
+scf = "def scf(self, dm0: _ArrayLike | None = ..., **kwargs: Any) -> float: ..."
+kernel = "def kernel(self, dm0: _ArrayLike | None = ..., **kwargs: Any) -> float: ..."
+energy_nuc = "def energy_nuc(self) -> float: ..."
+energy_tot = "def energy_tot(self, dm: _ArrayLike | None = ..., h1e: _ArrayLike | None = ..., vhf: _ArrayLike | None = ...) -> float: ..."
+energy_elec = "def energy_elec(self, dm: _ArrayLike | None = ..., h1e: _ArrayLike | None = ..., vhf: _ArrayLike | None = ...) -> tuple[float, float]: ..."
+get_hcore = "def get_hcore(self, mol: pyscf.gto.mole.MoleBase | None = ...) -> _Array: ..."
+get_ovlp = "def get_ovlp(self, mol: pyscf.gto.mole.MoleBase | None = ...) -> _Array: ..."
+get_jk = "def get_jk(self, mol: pyscf.gto.mole.MoleBase | None = ..., dm: _ArrayLike | None = ..., hermi: int = ..., with_j: bool = ..., with_k: bool = ..., omega: float | None = ...) -> tuple[_Array, _Array]: ..."
+get_j = "def get_j(self, mol: pyscf.gto.mole.MoleBase | None = ..., dm: _ArrayLike | None = ..., hermi: int = ..., omega: float | None = ...) -> _Array: ..."
+get_k = "def get_k(self, mol: pyscf.gto.mole.MoleBase | None = ..., dm: _ArrayLike | None = ..., hermi: int = ..., omega: float | None = ...) -> _Array: ..."
+get_veff = "def get_veff(self, mol: pyscf.gto.mole.MoleBase | None = ..., dm: _ArrayLike | None = ..., dm_last: _ArrayLike = ..., vhf_last: _ArrayLike = ..., hermi: int = ...) -> _Array: ..."
+get_fock = "def get_fock(self, h1e: _ArrayLike | None = ..., s1e: _ArrayLike | None = ..., vhf: _ArrayLike | None = ..., dm: _ArrayLike | None = ..., cycle: int = ..., diis: Incomplete = ..., diis_start_cycle: int | None = ..., level_shift_factor: float | None = ..., damp_factor: float | None = ..., fock_last: _ArrayLike | None = ...) -> _Array: ..."
+dip_moment = "def dip_moment(self, mol: pyscf.gto.mole.MoleBase | None = ..., dm: _ArrayLike | None = ..., unit: Incomplete = ..., origin: Incomplete = ..., verbose: int | pyscf.lib.logger.Logger = ..., **kwargs: Any) -> _Array: ..."
+quad_moment = "def quad_moment(self, mol: pyscf.gto.mole.MoleBase | None = ..., dm: _ArrayLike | None = ..., unit: Incomplete = ..., origin: Incomplete = ..., verbose: int | pyscf.lib.logger.Logger = ..., **kwargs: Any) -> _Array: ..."
+density_fit = "def density_fit(self, auxbasis: Incomplete = ..., with_df: Incomplete = ..., only_dfj: bool = ...) -> Self: ..."
+ddCOSMO = "def ddCOSMO(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+DDCOSMO = "def DDCOSMO(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+ddPCM = "def ddPCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+DDPCM = "def DDPCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+PCM = "def PCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+as_scanner = "def as_scanner(self) -> SCF_Scanner: ..."
+to_rhf = "def to_rhf(self) -> RHF: ..."
+to_uhf = "def to_uhf(self) -> pyscf.scf.uhf.UHF: ..."
+to_ghf = "def to_ghf(self) -> pyscf.scf.ghf.GHF: ..."
+to_rks = "def to_rks(self, xc: str = ...) -> pyscf.dft.rks.RKS: ..."
+to_uks = "def to_uks(self, xc: str = ...) -> pyscf.dft.uks.UKS: ..."
+to_gks = "def to_gks(self, xc: str = ...) -> pyscf.dft.gks.GKS: ..."
+x2c1e = "def x2c1e(self) -> Incomplete: ..."
+x2c = "def x2c(self) -> Incomplete: ..."
+
+["pyscf.scf.hf".RHF]
+SMD = "def SMD(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+to_ks = "def to_ks(self, xc: str = ...) -> pyscf.dft.rks.RKS: ..."
+spin_square = "def spin_square(self, mo_coeff: _ArrayLike | None = ..., s: _ArrayLike | None = ...) -> tuple[float, float]: ..."
+
+["pyscf.scf.uhf".UHF]
+__imports__ = []
+SMD = "def SMD(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+spin_square = "def spin_square(self, mo_coeff: _ArrayLike | None = ..., s: _ArrayLike | None = ...) -> tuple[float, float]: ..."
+nelec = """@property
+def nelec(self) -> tuple[int, int]: ...
+@nelec.setter
+def nelec(self, value: Incomplete) -> None: ..."""
+
+["pyscf.scf.dhf".DHF]
+to_ks = "def to_ks(self, xc: str = ...) -> Incomplete: ..."
+to_dks = "def to_dks(self, xc: str = ...) -> Incomplete: ..."
+x2c1e = "def x2c1e(self) -> Incomplete: ..."
+x2c = "def x2c(self) -> Incomplete: ..."
+
+["pyscf.scf.dhf".RDHF]
+to_ks = "def to_ks(self, xc: str = ...) -> Incomplete: ..."
+
+# ==============================================================================
+# pyscf.dft & pyscf.df
+# ==============================================================================
+
+["pyscf.dft"]
+__imports__ = [
+    "import pyscf.dft.dks",
+    "import pyscf.dft.gks",
+    "import pyscf.dft.rks",
+    "import pyscf.dft.roks",
+    "import pyscf.dft.uks",
+    "import pyscf.gto.mole",
+]
+KS = "def KS(mol: pyscf.gto.mole.MoleBase, xc: str = ...) -> pyscf.dft.rks.RKS | pyscf.dft.uks.UKS: ..."
+RKS = "def RKS(mol: pyscf.gto.mole.MoleBase, xc: str = ...) -> pyscf.dft.rks.RKS: ..."
+ROKS = "def ROKS(mol: pyscf.gto.mole.MoleBase, xc: str = ...) -> pyscf.dft.roks.ROKS: ..."
+UKS = "def UKS(mol: pyscf.gto.mole.MoleBase, xc: str = ...) -> pyscf.dft.uks.UKS: ..."
+GKS = "def GKS(mol: pyscf.gto.mole.MoleBase, xc: str = ...) -> pyscf.dft.gks.GKS: ..."
+DKS = "def DKS(mol: pyscf.gto.mole.MoleBase, xc: str = ...) -> pyscf.dft.dks.DKS: ..."
+RKS3C = "def RKS3C(mol: pyscf.gto.mole.MoleBase, method: str = ...) -> pyscf.dft.rks.RKS: ..."
+UKS3C = "def UKS3C(mol: pyscf.gto.mole.MoleBase, method: str = ...) -> pyscf.dft.uks.UKS: ..."
+ROKS3C = "def ROKS3C(mol: pyscf.gto.mole.MoleBase, method: str = ...) -> pyscf.dft.roks.ROKS: ..."
+GKS3C = "def GKS3C(mol: pyscf.gto.mole.MoleBase, method: str = ...) -> pyscf.dft.gks.GKS: ..."
+
+["pyscf.dft.rks"]
+__imports__ = [
+    "import pyscf.dft.gen_grid",
+    "import pyscf.dft.gks",
+    "import pyscf.dft.numint",
+    "import pyscf.dft.uks",
+    "import pyscf.gto.mole",
+    "import pyscf.scf.ghf",
+    "import pyscf.scf.hf",
+    "import pyscf.scf.uhf",
+]
+energy_elec = "def energy_elec(ks: KohnShamDFT, dm: _ArrayLike | None = ..., h1e: _ArrayLike | None = ..., vhf: _ArrayLike | None = ...) -> tuple[float, float]: ..."
+
+["pyscf.dft.rks".KohnShamDFT]
+grids = "grids: Incomplete"
+nlcgrids = "nlcgrids: pyscf.dft.gen_grid.Grids"
+omega = """@property
+def omega(self) -> float | None: ...
+@omega.setter
+def omega(self, value: Incomplete) -> None: ..."""
+do_nlc = "def do_nlc(self) -> bool: ..."
+to_hf = "def to_hf(self) -> pyscf.scf.hf.SCF: ..."
+to_rhf = "def to_rhf(self) -> pyscf.scf.hf.RHF: ..."
+to_uhf = "def to_uhf(self) -> pyscf.scf.uhf.UHF: ..."
+to_ghf = "def to_ghf(self) -> pyscf.scf.ghf.GHF: ..."
+to_rks = "def to_rks(self, xc: str | None = ...) -> RKS: ..."
+to_uks = "def to_uks(self, xc: str | None = ...) -> pyscf.dft.uks.UKS: ..."
+to_gks = "def to_gks(self, xc: str | None = ...) -> pyscf.dft.gks.GKS: ..."
+dft3c = "def dft3c(self, method: str = ...) -> Self: ..."
+define_xc_ = "def define_xc_(self, description: Incomplete, xctype: str = ..., hyb: Incomplete = ..., rsh: Incomplete = ...) -> Self: ..."
+
+["pyscf.dft.rks".RKS]
+grids = "grids: pyscf.dft.gen_grid.Grids"
+to_hf = "def to_hf(self) -> pyscf.scf.hf.RHF: ..."
+energy_elec = "def energy_elec(self, dm: _ArrayLike | None = ..., h1e: _ArrayLike | None = ..., vhf: _ArrayLike | None = ...) -> tuple[float, float]: ..."
+get_veff = "def get_veff(self, mol: pyscf.gto.mole.MoleBase | None = ..., dm: _ArrayLike | None = ..., dm_last: _ArrayLike = ..., vhf_last: _ArrayLike = ..., hermi: int = ...) -> _Array: ..."
+
+["pyscf.dft.roks"]
+__imports__ = ["import pyscf.dft.gen_grid"]
+
+["pyscf.dft.roks".ROKS]
+grids = "grids: pyscf.dft.gen_grid.Grids"
+
+["pyscf.dft.gks"]
+__imports__ = ["import pyscf.dft.gen_grid"]
+
+["pyscf.dft.gks".GKS]
+grids = "grids: pyscf.dft.gen_grid.Grids"
+
+["pyscf.dft.uks"]
+__imports__ = ["import pyscf.dft.gen_grid", "import pyscf.scf.uhf"]
+
+["pyscf.dft.uks".UKS]
+grids = "grids: pyscf.dft.gen_grid.Grids"
+to_hf = "def to_hf(self) -> pyscf.scf.uhf.UHF: ..."
+
+["pyscf.dft.dks"]
+__imports__ = ["import pyscf.dft.gen_grid"]
+
+["pyscf.dft.dks".KohnShamDFT]
+to_dks = "def to_dks(self, xc: str | None = ...) -> Incomplete: ..."
+to_ks = "def to_ks(self, xc: str | None = ...) -> Incomplete: ..."
+
+["pyscf.dft.dks".DKS]
+grids = "grids: pyscf.dft.gen_grid.Grids"
+x2c1e = "def x2c1e(self) -> Incomplete: ..."
+x2c = "def x2c(self) -> Incomplete: ..."
+
+["pyscf.dft.dks".RDKS]
+x2c1e = "def x2c1e(self) -> Incomplete: ..."
+x2c = "def x2c(self) -> Incomplete: ..."
+
+["pyscf.df.df".DF]
+get_naoaux = "def get_naoaux(self) -> int: ..."
+get_jk = "def get_jk(self, dm: _ArrayLike, hermi: int = ..., with_j: bool = ..., with_k: bool = ..., direct_scf_tol: float = ..., omega: float | None = ...) -> tuple[_Array, _Array]: ..."
+
+["pyscf.df.df_jk"]
+__imports__ = ["import pyscf.scf.hf"]
+_SCF_T = "_SCF_T = TypeVar('_SCF_T', bound=pyscf.scf.hf.SCF)"
+density_fit = "def density_fit(mf: _SCF_T, auxbasis: Incomplete = ..., with_df: Incomplete = ..., only_dfj: bool = ...) -> _SCF_T: ..."
+
+# ==============================================================================
+# pyscf.mp, pyscf.cc, pyscf.ci, pyscf.fci, pyscf.mcscf
+# ==============================================================================
+
+["pyscf.mp"]
+__imports__ = ["import pyscf.mp.mp2", "import pyscf.scf.hf"]
+RMP2 = "def RMP2(mf: pyscf.scf.hf.SCF, frozen: int | Sequence[Any] | _Array | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ...) -> pyscf.mp.mp2.RMP2: ..."
+
+["pyscf.mp.mp2"]
+__imports__ = ["import pyscf.lib.logger"]
+kernel = "def kernel(mp: MP2Base, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., eris: Incomplete = ..., with_t2: bool = ..., verbose: int | pyscf.lib.logger.Logger = ...) -> tuple[float, _Array | None]: ..."
+energy = "def energy(mp: MP2Base, t2: _ArrayLike, eris: Incomplete) -> float: ..."
+get_e_hf = "def get_e_hf(mp: MP2Base, mo_coeff: _ArrayLike | None = ...) -> float: ..."
+as_scanner = "def as_scanner(mp: MP2Base) -> MP2_Scanner: ..."
+
+["pyscf.mp.mp2".MP2_Scanner]
+__call__ = "def __call__(self, mol_or_geom: Incomplete, **kwargs: Any) -> float: ..."
+
+["pyscf.mp.mp2".MP2Base]
+e_corr = "e_corr: float | None"
+e_hf = "e_hf: float | None"
+emp2 = """@property
+def emp2(self) -> float: ..."""
+e_tot = """@property
+def e_tot(self) -> float: ..."""
+emp2_scs = """@property
+def emp2_scs(self) -> float: ..."""
+e_tot_scs = """@property
+def e_tot_scs(self) -> float: ..."""
+kernel = "def kernel(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., eris: Incomplete = ..., with_t2: bool = ...) -> tuple[float, Incomplete]: ..."
+energy = "def energy(self, t2: _ArrayLike, eris: Incomplete) -> float: ..."
+get_e_hf = "def get_e_hf(self, mo_coeff: _ArrayLike | None = ...) -> float: ..."
+as_scanner = "def as_scanner(self) -> MP2_Scanner: ..."
+
+["pyscf.mp.mp2".RMP2]
+energy = "def energy(self, t2: _ArrayLike, eris: Incomplete) -> float: ..."
+make_rdm1 = "def make_rdm1(self, t2: _ArrayLike | None = ..., eris: Incomplete = ..., ao_repr: bool = ..., with_frozen: bool = ...) -> _Array: ..."
+make_rdm2 = "def make_rdm2(self, t2: _ArrayLike | None = ..., eris: Incomplete = ..., ao_repr: bool = ...) -> _Array: ..."
+ddCOSMO = "def ddCOSMO(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+DDCOSMO = "def DDCOSMO(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+ddPCM = "def ddPCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+DDPCM = "def DDPCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+PCM = "def PCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+
+["pyscf.cc"]
+__imports__ = ["import pyscf.cc.ccsd", "import pyscf.scf.hf"]
+RCCSD = "def RCCSD(mf: pyscf.scf.hf.SCF, frozen: int | Sequence[Any] | _Array | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ...) -> pyscf.cc.ccsd.CCSD: ..."
+
+["pyscf.cc.ccsd"]
+__imports__ = ["import pyscf.lib.logger"]
+kernel = "def kernel(mycc: CCSDBase, eris: Incomplete = ..., t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ..., max_cycle: int = ..., tol: float = ..., tolnormt: float = ..., verbose: int | pyscf.lib.logger.Logger = ..., callback: Callable[..., Any] | None = ...) -> tuple[bool, float, _Array, _Array]: ..."
+energy = "def energy(mycc: CCSDBase, t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ..., eris: Incomplete = ...) -> float: ..."
+get_t1_diagnostic = "def get_t1_diagnostic(t1: _ArrayLike) -> float: ..."
+get_d1_diagnostic = "def get_d1_diagnostic(t1: _ArrayLike) -> float: ..."
+get_d2_diagnostic = "def get_d2_diagnostic(t2: _ArrayLike) -> float: ..."
+as_scanner = "def as_scanner(cc: CCSDBase) -> CCSD_Scanner: ..."
+
+["pyscf.cc.ccsd".CCSD_Scanner]
+__call__ = "def __call__(self, mol_or_geom: Incomplete, **kwargs: Any) -> float: ..."
+
+["pyscf.cc.ccsd".CCSDBase]
+e_corr = "e_corr: float | None"
+e_hf = "e_hf: float | None"
+emp2 = "emp2: float | None"
+converged_lambda = "converged_lambda: bool"
+ecc = """@property
+def ecc(self) -> float | None: ..."""
+e_tot = """@property
+def e_tot(self) -> float: ..."""
+ccsd_t = "def ccsd_t(self, t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ..., eris: Incomplete = ...) -> float: ..."
+energy = "def energy(self, t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ..., eris: Incomplete = ...) -> float: ..."
+get_e_hf = "def get_e_hf(self, mo_coeff: _ArrayLike | None = ...) -> float: ..."
+as_scanner = "def as_scanner(self) -> CCSD_Scanner: ..."
+ddCOSMO = "def ddCOSMO(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+DDCOSMO = "def DDCOSMO(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+ddPCM = "def ddPCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+DDPCM = "def DDPCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+
+["pyscf.cc.ccsd".CCSD]
+kernel = "def kernel(self, t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ..., eris: Incomplete = ...) -> tuple[float, _Array, _Array]: ..."
+ccsd = "def ccsd(self, t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ..., eris: Incomplete = ...) -> tuple[float, _Array, _Array]: ..."
+solve_lambda = "def solve_lambda(self, t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ..., l1: _ArrayLike | None = ..., l2: _ArrayLike | None = ..., eris: Incomplete = ...) -> tuple[_Array, _Array]: ..."
+ccsd_t = "def ccsd_t(self, t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ..., eris: Incomplete = ...) -> float: ..."
+get_t1_diagnostic = "def get_t1_diagnostic(self, t1: _ArrayLike | None = ...) -> float: ..."
+get_d1_diagnostic = "def get_d1_diagnostic(self, t1: _ArrayLike | None = ...) -> float: ..."
+get_d2_diagnostic = "def get_d2_diagnostic(self, t2: _ArrayLike | None = ...) -> float: ..."
+PCM = "def PCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+
+["pyscf.ci.cisd"]
+as_scanner = "def as_scanner(ci: CISD) -> CISD_Scanner: ..."
+
+["pyscf.ci.cisd".CISD_Scanner]
+__call__ = "def __call__(self, mol_or_geom: Incomplete, ci0: _ArrayLike | None = ..., **kwargs: Any) -> float: ..."
+
+["pyscf.ci.cisd".CISD]
+e_tot = """@property
+def e_tot(self) -> float: ..."""
+kernel = "def kernel(self, ci0: _ArrayLike | None = ..., eris: Incomplete = ...) -> tuple[float, _Array]: ..."
+cisd = "def cisd(self, ci0: _ArrayLike | None = ..., eris: Incomplete = ...) -> tuple[float, _Array]: ..."
+as_scanner = "def as_scanner(self) -> CISD_Scanner: ..."
+ddCOSMO = "def ddCOSMO(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+DDCOSMO = "def DDCOSMO(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+ddPCM = "def ddPCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+DDPCM = "def DDPCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+PCM = "def PCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+
+["pyscf.fci"]
+__imports__ = ["import pyscf.fci.direct_spin1", "import pyscf.gto.mole", "import pyscf.scf.hf"]
+solver = "def solver(mol: pyscf.gto.mole.MoleBase | None = ..., singlet: bool = ..., symm: bool | None = ...) -> pyscf.fci.direct_spin1.FCISolver: ..."
+FCI = "def FCI(mol_or_mf: pyscf.gto.mole.MoleBase | pyscf.scf.hf.SCF, mo: _ArrayLike | None = ..., singlet: bool = ...) -> pyscf.fci.direct_spin1.FCISolver: ..."
+
+["pyscf.mcscf"]
+__imports__ = [
+    "import pyscf.gto.mole",
+    "import pyscf.mcscf.casci",
+    "import pyscf.mcscf.mc1step",
+    "import pyscf.mcscf.ucasci",
+    "import pyscf.mcscf.umc1step",
+    "import pyscf.scf.hf",
+]
+CASSCF = "def CASSCF(mf_or_mol: pyscf.scf.hf.SCF | pyscf.gto.mole.MoleBase, ncas: int, nelecas: int | Sequence[int], ncore: int | Sequence[int] | None = ..., frozen: int | Sequence[Any] | _Array | None = ...) -> pyscf.mcscf.mc1step.CASSCF: ..."
+CASCI = "def CASCI(mf_or_mol: pyscf.scf.hf.SCF | pyscf.gto.mole.MoleBase, ncas: int, nelecas: int | Sequence[int], ncore: int | Sequence[int] | None = ...) -> pyscf.mcscf.casci.CASCI: ..."
+UCASCI = "def UCASCI(mf_or_mol: pyscf.scf.hf.SCF | pyscf.gto.mole.MoleBase, ncas: int, nelecas: int | Sequence[int], ncore: int | Sequence[int] | None = ...) -> pyscf.mcscf.ucasci.UCASCI: ..."
+UCASSCF = "def UCASSCF(mf_or_mol: pyscf.scf.hf.SCF | pyscf.gto.mole.MoleBase, ncas: int, nelecas: int | Sequence[int], ncore: int | Sequence[int] | None = ..., frozen: int | Sequence[Any] | _Array | None = ...) -> pyscf.mcscf.umc1step.UCASSCF: ..."
+DFCASSCF = "def DFCASSCF(mf_or_mol: pyscf.scf.hf.SCF | pyscf.gto.mole.MoleBase, ncas: int, nelecas: int | Sequence[int], auxbasis: Incomplete = ..., ncore: int | Sequence[int] | None = ..., frozen: int | Sequence[Any] | _Array | None = ...) -> pyscf.mcscf.mc1step.CASSCF: ..."
+DFCASCI = "def DFCASCI(mf_or_mol: pyscf.scf.hf.SCF | pyscf.gto.mole.MoleBase, ncas: int, nelecas: int | Sequence[int], auxbasis: Incomplete = ..., ncore: int | Sequence[int] | None = ...) -> pyscf.mcscf.casci.CASCI: ..."
+
+["pyscf.mcscf.casci"]
+__imports__ = ["import pyscf.gto.mole", "import pyscf.lib.logger"]
+as_scanner = "def as_scanner(mc: CASCI) -> CASCI_Scanner: ..."
+
+["pyscf.mcscf.casci".CASCI_Scanner]
+__call__ = "def __call__(self, mol_or_geom: Incomplete, mo_coeff: _ArrayLike | None = ..., ci0: _ArrayLike | None = ...) -> float: ..."
+
+["pyscf.mcscf.casci".CASBase]
+energy_nuc = "def energy_nuc(self) -> float: ..."
+get_hcore = "def get_hcore(self, mol: pyscf.gto.mole.MoleBase | None = ...) -> _Array: ..."
+
+["pyscf.mcscf.casci".CASCI]
+casci = "def casci(self, mo_coeff: _ArrayLike | None = ..., ci0: _ArrayLike | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> tuple[float, float, Incomplete, _Array, _Array]: ..."
+kernel = "def kernel(self, mo_coeff: _ArrayLike | None = ..., ci0: _ArrayLike | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> tuple[float, float, Incomplete, _Array, _Array]: ..."
+as_scanner = "def as_scanner(self) -> CASCI_Scanner: ..."
+ddCOSMO = "def ddCOSMO(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+DDCOSMO = "def DDCOSMO(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+ddPCM = "def ddPCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+DDPCM = "def DDPCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+PCM = "def PCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+
+["pyscf.mcscf.mc1step"]
+as_scanner = "def as_scanner(mc: CASSCF) -> CASSCF_Scanner: ..."
+
+["pyscf.mcscf.mc1step".CASSCF_Scanner]
+__call__ = "def __call__(self, mol_or_geom: Incomplete, mo_coeff: _ArrayLike | None = ..., ci0: _ArrayLike | None = ...) -> float: ..."
+
+["pyscf.mcscf.mc1step".CASSCF]
+kernel = "def kernel(self, mo_coeff: _ArrayLike | None = ..., ci0: _ArrayLike | None = ..., callback: Callable[..., Any] | None = ..., _kern: Incomplete = ...) -> tuple[float, float, Incomplete, _Array, _Array]: ..."
+mc1step = "def mc1step(self, mo_coeff: _ArrayLike | None = ..., ci0: _ArrayLike | None = ..., callback: Callable[..., Any] | None = ...) -> tuple[float, float, Incomplete, _Array, _Array]: ..."
+mc2step = "def mc2step(self, mo_coeff: _ArrayLike | None = ..., ci0: _ArrayLike | None = ..., callback: Callable[..., Any] | None = ...) -> tuple[float, float, Incomplete, _Array, _Array]: ..."
+as_scanner = "def as_scanner(self) -> CASSCF_Scanner: ..."
+ddCOSMO = "def ddCOSMO(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+DDCOSMO = "def DDCOSMO(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+ddPCM = "def ddPCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+DDPCM = "def DDPCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+PCM = "def PCM(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
+
+# ==============================================================================
+# pyscf.tdscf, pyscf.grad, pyscf.hessian, pyscf.solvent
+# ==============================================================================
+
+["pyscf.tdscf"]
+__imports__ = ["import pyscf.scf.hf", "import pyscf.tdscf.rhf"]
+TDHF = "def TDHF(mf: pyscf.scf.hf.SCF, frozen: int | Sequence[Any] | _Array | None = ...) -> pyscf.tdscf.rhf.TDBase: ..."
+TDA = "def TDA(mf: pyscf.scf.hf.SCF, frozen: int | Sequence[Any] | _Array | None = ...) -> pyscf.tdscf.rhf.TDBase: ..."
+TDDFT = "def TDDFT(mf: pyscf.scf.hf.SCF, frozen: int | Sequence[Any] | _Array | None = ...) -> pyscf.tdscf.rhf.TDBase: ..."
+RPA = "def RPA(mf: pyscf.scf.hf.SCF, frozen: int | Sequence[Any] | _Array | None = ...) -> pyscf.tdscf.rhf.TDBase: ..."
+dRPA = "def dRPA(mf: pyscf.scf.hf.SCF, frozen: int | Sequence[Any] | _Array | None = ...) -> pyscf.tdscf.rhf.TDBase: ..."
+dTDA = "def dTDA(mf: pyscf.scf.hf.SCF, frozen: int | Sequence[Any] | _Array | None = ...) -> pyscf.tdscf.rhf.TDBase: ..."
+
+["pyscf.tdscf.rhf"]
+as_scanner = "def as_scanner(td: TDBase) -> TD_Scanner: ..."
+transition_dipole = "def transition_dipole(tdobj: TDBase, xy: Incomplete = ...) -> _Array: ..."
+transition_velocity_dipole = "def transition_velocity_dipole(tdobj: TDBase, xy: Incomplete = ...) -> _Array: ..."
+transition_magnetic_dipole = "def transition_magnetic_dipole(tdobj: TDBase, xy: Incomplete = ...) -> _Array: ..."
+
+["pyscf.tdscf.rhf".TD_Scanner]
+__call__ = "def __call__(self, mol_or_geom: Incomplete, **kwargs: Any) -> _Array: ..."
+
+["pyscf.tdscf.rhf".TDBase]
+e_tot = """@property
+def e_tot(self) -> _Array: ..."""
+transition_dipole = "def transition_dipole(self, xy: Incomplete = ...) -> _Array: ..."
+transition_velocity_dipole = "def transition_velocity_dipole(self, xy: Incomplete = ...) -> _Array: ..."
+transition_magnetic_dipole = "def transition_magnetic_dipole(self, xy: Incomplete = ...) -> _Array: ..."
+as_scanner = "def as_scanner(self) -> TD_Scanner: ..."
+
+["pyscf.grad.rhf"]
+__imports__ = ["import pyscf.gto.mole"]
+grad_elec = "def grad_elec(mf_grad: GradientsBase, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ...) -> _Array: ..."
+grad_nuc = "def grad_nuc(mol: pyscf.gto.mole.MoleBase, atmlst: Sequence[int] | _Array | None = ...) -> _Array: ..."
+as_scanner = "def as_scanner(mf_grad: GradientsBase) -> SCF_GradScanner: ..."
+
+["pyscf.grad.rhf".SCF_GradScanner]
+__call__ = "def __call__(self, mol_or_geom: Incomplete, **kwargs: Any) -> tuple[float, _Array]: ..."
+
+["pyscf.grad.rhf".GradientsBase]
+grad_nuc = "def grad_nuc(self, mol: pyscf.gto.mole.MoleBase | None = ..., atmlst: Sequence[int] | _Array | None = ...) -> _Array: ..."
+grad_elec = "def grad_elec(self) -> _Array: ..."
+kernel = "def kernel(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ...) -> _Array: ..."
+grad = "def grad(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ...) -> _Array: ..."
+as_scanner = "def as_scanner(self) -> SCF_GradScanner: ..."
+
+["pyscf.grad.rhf".Gradients]
+grad_elec = "def grad_elec(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ...) -> _Array: ..."
+
+["pyscf.hessian.rhf"]
+__imports__ = ["import pyscf.gto.mole", "import pyscf.lib.logger"]
+hess_elec = "def hess_elec(hessobj: HessianBase, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., mo1: _ArrayLike | None = ..., mo_e1: _ArrayLike | None = ..., h1ao: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ..., max_memory: float = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> _Array: ..."
+hess_nuc = "def hess_nuc(mol: pyscf.gto.mole.MoleBase, atmlst: Sequence[int] | _Array | None = ...) -> _Array: ..."
+
+["pyscf.hessian.rhf".HessianBase]
+hess_nuc = "def hess_nuc(self, mol: pyscf.gto.mole.MoleBase | None = ..., atmlst: Sequence[int] | _Array | None = ...) -> _Array: ..."
+hess_elec = "def hess_elec(self, *args: Any, **kwargs: Any) -> _Array: ..."
+hess = "def hess(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ...) -> _Array: ..."
+
+["pyscf.hessian.rhf".Hessian]
+hess_elec = "def hess_elec(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., mo1: _ArrayLike | None = ..., mo_e1: _ArrayLike | None = ..., h1ao: _ArrayLike | None = ..., atmlst: Sequence[int] | _Array | None = ..., max_memory: float = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> _Array: ..."
+
+["pyscf.hessian.thermo"]
+__imports__ = ["import pyscf.gto.mole"]
+harmonic_analysis = "def harmonic_analysis(mol: pyscf.gto.mole.MoleBase, hess: _ArrayLike, exclude_trans: bool = ..., exclude_rot: bool = ..., imaginary_freq: bool = ..., mass: _ArrayLike | None = ...) -> dict[str, Any]: ..."
+thermo = "def thermo(model: Incomplete, freq: _ArrayLike, temperature: float = ..., pressure: float = ..., qrrho: bool = ..., qrrho_enthalpy: bool = ..., qrrho_freq0: float = ..., qrrho_bav: float | str = ...) -> dict[str, Any]: ..."
+
+["pyscf.solvent"]
+__imports__ = [
+    "import pyscf.gto.mole",
+    "import pyscf.lib.misc",
+    "import pyscf.solvent.ddcosmo",
+    "import pyscf.solvent.ddpcm",
+    "import pyscf.solvent.pcm",
+    "import pyscf.solvent.pol_embed",
+    "import pyscf.solvent.smd",
+]
+_M_T = "_M_T = TypeVar('_M_T', bound=pyscf.lib.misc.StreamObject)"
+PCM = """@overload
+def PCM(method_or_mol: pyscf.gto.mole.Mole, solvent_obj: str | None = ..., dm: _ArrayLike | None = ...) -> pyscf.solvent.pcm.PCM: ...
+@overload
+def PCM(method_or_mol: _M_T, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> _M_T: ..."""
+ddCOSMO = """@overload
+def ddCOSMO(method_or_mol: pyscf.gto.mole.Mole, solvent_obj: str | None = ..., dm: _ArrayLike | None = ...) -> pyscf.solvent.ddcosmo.ddCOSMO: ...
+@overload
+def ddCOSMO(method_or_mol: _M_T, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> _M_T: ..."""
+ddPCM = """@overload
+def ddPCM(method_or_mol: pyscf.gto.mole.Mole, solvent_obj: str | None = ..., dm: _ArrayLike | None = ...) -> pyscf.solvent.ddpcm.DDPCM: ...
+@overload
+def ddPCM(method_or_mol: _M_T, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> _M_T: ..."""
+SMD = """@overload
+def SMD(method_or_mol: pyscf.gto.mole.Mole, solvent_obj: str | None = ..., dm: _ArrayLike | None = ...) -> pyscf.solvent.smd.SMD: ...
+@overload
+def SMD(method_or_mol: _M_T, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> _M_T: ..."""
+PE = """@overload
+def PE(method_or_mol: pyscf.gto.mole.Mole, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> pyscf.solvent.pol_embed.PolEmbed: ...
+@overload
+def PE(method_or_mol: _M_T, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> _M_T: ..."""
+
+["pyscf.solvent.pcm".PCM]
+eps = "eps: float"
+eps_optical = "eps_optical: float | None"
+e = "e: float | None"
+kernel = "def kernel(self, dm: _ArrayLike) -> tuple[float, _Array]: ..."
+hess = "def hess(self, dm: _ArrayLike) -> _Array: ..."
+
+["pyscf.solvent.ddcosmo".ddCOSMO]
+eps = "eps: float"
+eps_optical = "eps_optical: float | None"
+e = "e: float | None"
+kernel = "def kernel(self, dm: _ArrayLike) -> tuple[float, _Array]: ..."
+energy = "def energy(self, dm: _ArrayLike) -> float: ..."
+hess = "def hess(self, dm: _ArrayLike) -> _Array: ..."
+
+["pyscf.solvent.smd".SMD]
+e_cds = "e_cds: float | None"
+get_cds = "def get_cds(self) -> float: ..."
+
+# ==============================================================================
+# pyscf.pbc
+# ==============================================================================
+
+["pyscf.pbc.gto.cell"]
+__imports__ = [
+    "import pyscf.pbc.cc.ccsd",
+    "import pyscf.pbc.cc.kccsd_rhf",
+    "import pyscf.pbc.dft.gks",
+    "import pyscf.pbc.dft.kgks",
+    "import pyscf.pbc.dft.krks",
+    "import pyscf.pbc.dft.kroks",
+    "import pyscf.pbc.dft.kuks",
+    "import pyscf.pbc.dft.rks",
+    "import pyscf.pbc.dft.roks",
+    "import pyscf.pbc.dft.uks",
+    "import pyscf.pbc.lib.kpts",
+    "import pyscf.pbc.mp.kmp2",
+    "import pyscf.pbc.mp.mp2",
+    "import pyscf.pbc.scf.ghf",
+    "import pyscf.pbc.scf.hf",
+    "import pyscf.pbc.scf.kghf",
+    "import pyscf.pbc.scf.khf",
+    "import pyscf.pbc.scf.krohf",
+    "import pyscf.pbc.scf.kuhf",
+    "import pyscf.pbc.scf.rohf",
+    "import pyscf.pbc.scf.uhf",
+]
+ewald = "def ewald(cell: Cell, ew_eta: float | None = ..., ew_cut: Incomplete = ...) -> float: ..."
+tot_electrons = "def tot_electrons(cell: Cell, nkpts: int = ...) -> int: ..."
+get_Gv = "def get_Gv(cell: Cell, mesh: Incomplete = ..., **kwargs: Any) -> _Array: ..."
+make_kpts = "def make_kpts(cell: Cell, nks: Sequence[int], wrap_around: bool = ..., with_gamma_point: bool = ..., scaled_center: _ArrayLike | None = ..., space_group_symmetry: bool = ..., time_reversal_symmetry: bool = ..., **kwargs: Any) -> _Array: ..."
+dumps = "def dumps(cell: Cell) -> str: ..."
+
+["pyscf.pbc.gto.cell".Cell]
+vol = """@property
+def vol(self) -> float: ..."""
+rcut = """@property
+def rcut(self) -> float: ...
+@rcut.setter
+def rcut(self, value: Incomplete) -> None: ..."""
+lattice_vectors = "def lattice_vectors(self, unit: str = ...) -> _Array: ..."
+pbc_intor = "def pbc_intor(self, intor: str, comp: int | None = ..., hermi: int = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., kpt: _ArrayLike | None = ..., shls_slice: Sequence[int] | None = ..., **kwargs: Any) -> _Array: ..."
+eval_gto = "def eval_gto(self, eval_name: str, coords: _ArrayLike, comp: int | None = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., kpt: _ArrayLike | None = ..., shls_slice: Sequence[int] | None = ..., non0tab: _ArrayLike | None = ..., ao_loc: _ArrayLike | None = ..., cutoff: float | None = ..., out: _Array | None = ...) -> _Array: ..."
+pbc_eval_gto = "def pbc_eval_gto(self, eval_name: str, coords: _ArrayLike, comp: int | None = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., kpt: _ArrayLike | None = ..., shls_slice: Sequence[int] | None = ..., non0tab: _ArrayLike | None = ..., ao_loc: _ArrayLike | None = ..., cutoff: float | None = ..., out: _Array | None = ..., Ls: _ArrayLike | None = ..., rcut: float | None = ...) -> _Array: ..."
+pbc_eval_ao = "def pbc_eval_ao(self, eval_name: str, coords: _ArrayLike, comp: int | None = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., kpt: _ArrayLike | None = ..., shls_slice: Sequence[int] | None = ..., non0tab: _ArrayLike | None = ..., ao_loc: _ArrayLike | None = ..., cutoff: float | None = ..., out: _Array | None = ..., Ls: _ArrayLike | None = ..., rcut: float | None = ...) -> _Array: ..."
+eval_ao = "def eval_ao(self, eval_name: str, coords: _ArrayLike, comp: int | None = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., kpt: _ArrayLike | None = ..., shls_slice: Sequence[int] | None = ..., non0tab: _ArrayLike | None = ..., ao_loc: _ArrayLike | None = ..., cutoff: float | None = ..., out: _Array | None = ...) -> _Array: ..."
+ewald = "def ewald(self, ew_eta: float | None = ..., ew_cut: Incomplete = ...) -> float: ..."
+energy_nuc = "def energy_nuc(self, ew_eta: float | None = ..., ew_cut: Incomplete = ...) -> float: ..."
+get_enuc = "def get_enuc(self, ew_eta: float | None = ..., ew_cut: Incomplete = ...) -> float: ..."
+tot_electrons = "def tot_electrons(self, nkpts: int = ...) -> int: ..."
+get_Gv = "def get_Gv(self, mesh: Incomplete = ..., **kwargs: Any) -> _Array: ..."
+make_kpts = "def make_kpts(self, nks: Sequence[int], wrap_around: bool = ..., with_gamma_point: bool = ..., scaled_center: _ArrayLike | None = ..., space_group_symmetry: bool = ..., time_reversal_symmetry: bool = ..., **kwargs: Any) -> _Array: ..."
+get_kpts = "def get_kpts(self, nks: Sequence[int], wrap_around: bool = ..., with_gamma_point: bool = ..., scaled_center: _ArrayLike | None = ..., space_group_symmetry: bool = ..., time_reversal_symmetry: bool = ..., **kwargs: Any) -> _Array: ..."
+set_geom_ = "def set_geom_(self, atoms_or_coords: Incomplete = ..., unit: str | None = ..., symmetry: Incomplete = ..., a: Incomplete = ..., inplace: bool = ...) -> Self: ..."
+format_atom = """@staticmethod
+def format_atom(atoms: Incomplete, origin: Incomplete = ..., axes: _ArrayLike | None = ..., unit: Incomplete = ...) -> list[Any]: ..."""
+# Convenience methods dispatched via Cell.__getattr__
+HF = "def HF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.hf.SCF: ..."
+RHF = "def RHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.hf.RHF: ..."
+UHF = "def UHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.uhf.UHF: ..."
+ROHF = "def ROHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.rohf.ROHF: ..."
+GHF = "def GHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.ghf.GHF: ..."
+KHF = "def KHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.khf.KSCF: ..."
+KRHF = "def KRHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.khf.KRHF: ..."
+KUHF = "def KUHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.kuhf.KUHF: ..."
+KROHF = "def KROHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.krohf.KROHF: ..."
+KGHF = "def KGHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.kghf.KGHF: ..."
+KS = "def KS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.rks.RKS | pyscf.pbc.dft.uks.UKS: ..."
+RKS = "def RKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.rks.RKS: ..."
+UKS = "def UKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.uks.UKS: ..."
+ROKS = "def ROKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.roks.ROKS: ..."
+GKS = "def GKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.gks.GKS: ..."
+KKS = "def KKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.krks.KRKS | pyscf.pbc.dft.kuks.KUKS: ..."
+KRKS = "def KRKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.krks.KRKS: ..."
+KUKS = "def KUKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.kuks.KUKS: ..."
+KROKS = "def KROKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.kroks.KROKS: ..."
+KGKS = "def KGKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.kgks.KGKS: ..."
+MP2 = "def MP2(self, *args: Any, **kwargs: Any) -> pyscf.pbc.mp.mp2.RMP2: ..."
+KMP2 = "def KMP2(self, *args: Any, **kwargs: Any) -> pyscf.pbc.mp.kmp2.KMP2: ..."
+CCSD = "def CCSD(self, *args: Any, **kwargs: Any) -> pyscf.pbc.cc.ccsd.RCCSD: ..."
+KCCSD = "def KCCSD(self, *args: Any, **kwargs: Any) -> pyscf.pbc.cc.kccsd_rhf.RCCSD: ..."
+
+["pyscf.pbc.scf"]
+__imports__ = [
+    "import pyscf.pbc.dft.krks",
+    "import pyscf.pbc.dft.kuks",
+    "import pyscf.pbc.dft.rks",
+    "import pyscf.pbc.dft.roks",
+    "import pyscf.pbc.dft.uks",
+    "import pyscf.pbc.gto.cell",
+    "import pyscf.pbc.scf.ghf",
+    "import pyscf.pbc.scf.hf",
+    "import pyscf.pbc.scf.rohf",
+    "import pyscf.pbc.scf.uhf",
+]
+RHF = "def RHF(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.hf.RHF: ..."
+UHF = "def UHF(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.uhf.UHF: ..."
+GHF = "def GHF(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.ghf.GHF: ..."
+ROHF = "def ROHF(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.rohf.ROHF: ..."
+KS = "def KS(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.rks.RKS | pyscf.pbc.dft.uks.UKS: ..."
+KKS = "def KKS(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.krks.KRKS | pyscf.pbc.dft.kuks.KUKS: ..."
+RKS = "def RKS(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.rks.RKS: ..."
+ROKS = "def ROKS(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.roks.ROKS: ..."
+UKS = "def UKS(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.uks.UKS: ..."
+
+["pyscf.pbc.scf.hf".SCF]
+density_fit = "def density_fit(self, auxbasis: Incomplete = ..., with_df: Incomplete = ...) -> Self: ..."
+rs_density_fit = "def rs_density_fit(self, auxbasis: Incomplete = ..., with_df: Incomplete = ...) -> Self: ..."
+mix_density_fit = "def mix_density_fit(self, auxbasis: Incomplete = ..., with_df: Incomplete = ...) -> Self: ..."
+energy_nuc = "def energy_nuc(self) -> float: ..."
+
+["pyscf.pbc.scf.khf".KSCF]
+density_fit = "def density_fit(self, auxbasis: Incomplete = ..., with_df: Incomplete = ...) -> Self: ..."
+rs_density_fit = "def rs_density_fit(self, auxbasis: Incomplete = ..., with_df: Incomplete = ...) -> Self: ..."
+mix_density_fit = "def mix_density_fit(self, auxbasis: Incomplete = ..., with_df: Incomplete = ...) -> Self: ..."
+energy_nuc = "def energy_nuc(self) -> float: ..."
+mo_energy_kpts = """@property
+def mo_energy_kpts(self) -> Incomplete: ..."""
+mo_coeff_kpts = """@property
+def mo_coeff_kpts(self) -> Incomplete: ..."""
+mo_occ_kpts = """@property
+def mo_occ_kpts(self) -> Incomplete: ..."""
+
+["pyscf.pbc.dft"]
+__imports__ = [
+    "import pyscf.pbc.dft.gks",
+    "import pyscf.pbc.dft.krks",
+    "import pyscf.pbc.dft.kuks",
+    "import pyscf.pbc.dft.rks",
+    "import pyscf.pbc.dft.roks",
+    "import pyscf.pbc.dft.uks",
+    "import pyscf.pbc.gto.cell",
+]
+RKS = "def RKS(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.rks.RKS: ..."
+UKS = "def UKS(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.uks.UKS: ..."
+GKS = "def GKS(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.gks.GKS: ..."
+ROKS = "def ROKS(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.roks.ROKS: ..."
+KS = "def KS(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.rks.RKS | pyscf.pbc.dft.uks.UKS: ..."
+KKS = "def KKS(cell: pyscf.pbc.gto.cell.Cell, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.krks.KRKS | pyscf.pbc.dft.kuks.KUKS: ..."
+
+["pyscf.mp.gmp2".GMP2]
+energy = "def energy(self, t2: _ArrayLike, eris: Incomplete) -> float: ..."
+
+["pyscf.pbc.cc.kccsd_rhf".RCCSD]
+energy = "def energy(self, t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ..., eris: Incomplete = ...) -> float: ..."
+ccsd_t = "def ccsd_t(self, t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ..., eris: Incomplete = ...) -> float: ..."
+
+["pyscf.qmmm.pbc.mm_mole"]
+__imports__ = [
+    "import pyscf.pbc.dft.gks",
+    "import pyscf.pbc.dft.rks",
+    "import pyscf.pbc.dft.roks",
+    "import pyscf.pbc.dft.uks",
+    "import pyscf.pbc.scf.ghf",
+    "import pyscf.pbc.scf.hf",
+    "import pyscf.pbc.scf.rohf",
+    "import pyscf.pbc.scf.uhf",
+]
+
+["pyscf.qmmm.pbc.mm_mole".Cell]
+HF = "def HF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.hf.SCF: ..."
+RHF = "def RHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.hf.RHF: ..."
+UHF = "def UHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.uhf.UHF: ..."
+ROHF = "def ROHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.rohf.ROHF: ..."
+GHF = "def GHF(self, *args: Any, **kwargs: Any) -> pyscf.pbc.scf.ghf.GHF: ..."
+KS = "def KS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.rks.RKS | pyscf.pbc.dft.uks.UKS: ..."
+RKS = "def RKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.rks.RKS: ..."
+UKS = "def UKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.uks.UKS: ..."
+ROKS = "def ROKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.roks.ROKS: ..."
+GKS = "def GKS(self, *args: Any, **kwargs: Any) -> pyscf.pbc.dft.gks.GKS: ..."
+
+["pyscf.pbc.dft.rks"]
+__imports__ = ["import pyscf.pbc.dft.gen_grid"]
+
+["pyscf.pbc.dft.rks".KohnShamDFT]
+grids = "grids: pyscf.pbc.dft.gen_grid.UniformGrids | pyscf.pbc.dft.gen_grid.BeckeGrids"
+
+# ==============================================================================
+# Low-level C-extension wrappers & core numeric helpers (seeded into Pass 3!)
+# ==============================================================================
+
+["pyscf.gto.moleintor"]
+getints = "def getints(intor_name: str, atm: _ArrayLike, bas: _ArrayLike, env: _ArrayLike, shls_slice: Sequence[int] | None = ..., comp: int | None = ..., hermi: int = ..., aosym: str = ..., ao_loc: _ArrayLike | None = ..., cintopt: Incomplete = ..., out: _Array | None = ...) -> _Array: ..."
+getints2c = "def getints2c(intor_name: str, atm: _ArrayLike, bas: _ArrayLike, env: _ArrayLike, shls_slice: Sequence[int] | None = ..., comp: int = ..., hermi: int = ..., ao_loc: _ArrayLike | None = ..., cintopt: Incomplete = ..., out: _Array | None = ...) -> _Array: ..."
+getints3c = "def getints3c(intor_name: str, atm: _ArrayLike, bas: _ArrayLike, env: _ArrayLike, shls_slice: Sequence[int] | None = ..., comp: int = ..., aosym: str = ..., ao_loc: _ArrayLike | None = ..., cintopt: Incomplete = ..., out: _Array | None = ...) -> _Array: ..."
+getints4c = "def getints4c(intor_name: str, atm: _ArrayLike, bas: _ArrayLike, env: _ArrayLike, shls_slice: Sequence[int] | None = ..., comp: int = ..., aosym: str = ..., ao_loc: _ArrayLike | None = ..., cintopt: Incomplete = ..., out: _Array | None = ...) -> _Array: ..."
+_stand_sym_code = "def _stand_sym_code(sym: int | str) -> str: ..."
+ascint3 = "def ascint3(intor_name: str) -> str: ..."
+
+["pyscf.gto.eval_gto"]
+__imports__ = ["import pyscf.gto.mole"]
+eval_gto = "def eval_gto(mol: pyscf.gto.mole.MoleBase, eval_name: str, coords: _ArrayLike, comp: int | None = ..., shls_slice: Sequence[int] | None = ..., non0tab: _ArrayLike | None = ..., ao_loc: _ArrayLike | None = ..., cutoff: float | None = ..., out: _Array | None = ...) -> _Array: ..."
+
+["pyscf.scf._vhf"]
+incore = "def incore(eri: _ArrayLike, dms: _ArrayLike, hermi: int = ..., with_j: bool = ..., with_k: bool = ...) -> tuple[_Array | Any, _Array | Any]: ..."
+direct = "def direct(dms: _ArrayLike, atm: _ArrayLike, bas: _ArrayLike, env: _ArrayLike, vhfopt: Incomplete = ..., hermi: int = ..., cart: bool = ..., with_j: bool = ..., with_k: bool = ..., out: _Array | None = ..., optimize_sr: bool = ...) -> tuple[_Array | Any, _Array | Any]: ..."
+direct_mapdm = "def direct_mapdm(intor: str, aosym: str, jkdescript: str | Sequence[str], dms: _ArrayLike, ncomp: int, atm: _ArrayLike, bas: _ArrayLike, env: _ArrayLike, vhfopt: Incomplete = ..., cintopt: Incomplete = ..., shls_slice: Sequence[int] | None = ..., shls_excludes: Incomplete = ..., out: _Array | None = ..., optimize_sr: bool = ...) -> _Array: ..."
+direct_bindm = "def direct_bindm(intor: str, aosym: str, jkdescript: str | Sequence[str], dms: _ArrayLike, ncomp: int, atm: _ArrayLike, bas: _ArrayLike, env: _ArrayLike, vhfopt: Incomplete = ..., cintopt: Incomplete = ..., shls_slice: Sequence[int] | None = ..., shls_excludes: Incomplete = ..., out: _Array | None = ..., optimize_sr: bool = ...) -> _Array: ..."
+nr_direct_drv = "def nr_direct_drv(intor: str, aosym: str, jkscript: str | Sequence[str], dms: _ArrayLike, ncomp: int, atm: _ArrayLike, bas: _ArrayLike, env: _ArrayLike, cvhfopt: Incomplete = ..., cintopt: Incomplete = ..., shls_slice: Sequence[int] | None = ..., shls_excludes: Incomplete = ..., out: _Array | None = ..., optimize_sr: bool = ...) -> _Array: ..."
+int2e_sph = "def int2e_sph(atm: _ArrayLike, bas: _ArrayLike, env: _ArrayLike, cart: bool = ...) -> _Array: ..."
+
+["pyscf.ao2mo._ao2mo"]
+nr_e1fill = "def nr_e1fill(intor: str, sh_range: Sequence[int], atm: _ArrayLike, bas: _ArrayLike, env: _ArrayLike, aosym: str = ..., comp: int = ..., ao2mopt: Incomplete = ..., out: _Array | None = ...) -> _Array: ..."
+nr_e1 = "def nr_e1(eri: _ArrayLike, mo_coeff: _ArrayLike, orbs_slice: Sequence[int], aosym: str = ..., mosym: str = ..., out: _Array | None = ...) -> _Array: ..."
+nr_e2 = "def nr_e2(eri: _ArrayLike, mo_coeff: _ArrayLike, orbs_slice: Sequence[int], aosym: str = ..., mosym: str = ..., out: _Array | None = ..., ao_loc: _ArrayLike | None = ...) -> _Array: ..."
+r_e1 = "def r_e1(intor: str, mo_coeff: _ArrayLike, orbs_slice: Sequence[int], sh_range: Sequence[int], atm: _ArrayLike, bas: _ArrayLike, env: _ArrayLike, tao: _ArrayLike, aosym: str = ..., comp: int = ..., ao2mopt: Incomplete = ..., out: _Array | None = ...) -> _Array: ..."
+r_e2 = "def r_e2(eri: _ArrayLike, mo_coeff: _ArrayLike, orbs_slice: Sequence[int], tao: _ArrayLike, ao_loc: _ArrayLike, aosym: str = ..., out: _Array | None = ...) -> _Array: ..."
+
+["pyscf.cc._ccsd"]
+make_tau = "def make_tau(t2: _ArrayLike, t1a: _ArrayLike, t1b: _ArrayLike, fac: float = ..., out: _Array | None = ...) -> _Array: ..."
+
+["pyscf.lib.numpy_helper"]
+contract = "def contract(subscripts: str, A: _ArrayLike, B: _ArrayLike, alpha: float = ..., beta: float = ..., out: _Array | None = ..., **kwargs: Any) -> _Array: ..."
+pack_tril = "def pack_tril(mat: _ArrayLike, axis: int = ..., out: _Array | None = ...) -> _Array: ..."
+unpack_tril = "def unpack_tril(tril: _ArrayLike, filltriu: int = ..., axis: int = ..., out: _Array | None = ...) -> _Array: ..."
+hermi_triu = "def hermi_triu(mat: _ArrayLike, hermi: int = ..., inplace: bool = ...) -> _Array: ..."
+solve_lineq_by_SVD = "def solve_lineq_by_SVD(a: _ArrayLike, b: _ArrayLike) -> _Array: ..."
+take_2d = "def take_2d(a: _ArrayLike, idx: _ArrayLike, idy: _ArrayLike, out: _Array | None = ...) -> _Array: ..."
+takebak_2d = "def takebak_2d(out: _Array, a: _ArrayLike, idx: _ArrayLike, idy: _ArrayLike, thread_safe: bool = ...) -> _Array: ..."
+transpose = "def transpose(a: _ArrayLike, axes: Sequence[int] | None = ..., inplace: bool = ..., out: _Array | None = ...) -> _Array: ..."
+transpose_sum = "def transpose_sum(a: _ArrayLike, inplace: bool = ..., out: _Array | None = ...) -> _Array: ..."
+hermi_sum = "def hermi_sum(a: _ArrayLike, axes: Sequence[int] | None = ..., hermi: int = ..., inplace: bool = ..., out: _Array | None = ...) -> _Array: ..."
+ddot = "def ddot(a: _ArrayLike, b: _ArrayLike, alpha: float = ..., c: _Array | None = ..., beta: float = ...) -> _Array: ..."
+zdot = "def zdot(a: _ArrayLike, b: _ArrayLike, alpha: complex = ..., c: _Array | None = ..., beta: complex = ...) -> _Array: ..."
+zdotNN = "def zdotNN(aR: _ArrayLike, aI: _ArrayLike, bR: _ArrayLike, bI: _ArrayLike, alpha: float = ..., cR: _Array | None = ..., cI: _Array | None = ..., beta: float = ...) -> tuple[_Array, _Array]: ..."
+zdotCN = "def zdotCN(aR: _ArrayLike, aI: _ArrayLike, bR: _ArrayLike, bI: _ArrayLike, alpha: float = ..., cR: _Array | None = ..., cI: _Array | None = ..., beta: float = ...) -> tuple[_Array, _Array]: ..."
+zdotNC = "def zdotNC(aR: _ArrayLike, aI: _ArrayLike, bR: _ArrayLike, bI: _ArrayLike, alpha: float = ..., cR: _Array | None = ..., cI: _Array | None = ..., beta: float = ...) -> tuple[_Array, _Array]: ..."
+dot = "def dot(a: _ArrayLike, b: _ArrayLike, alpha: complex = ..., c: _Array | None = ..., beta: complex = ...) -> _Array: ..."
+Ylm = "def Ylm(l: int, m: int, theta: _ArrayLike, phi: _ArrayLike) -> _Array: ..."
+frompointer = "def frompointer(pointer: Incomplete, count: int, dtype: Incomplete = ...) -> _Array: ..."
+cond = "def cond(x: _ArrayLike, p: Incomplete = ...) -> float: ..."
+direct_sum = "def direct_sum(subscripts: str, *operands: Any) -> _Array: ..."
+entrywise_mul = "def entrywise_mul(a: _ArrayLike, b: _ArrayLike, out: _Array | None = ...) -> _Array: ..."
+cleanse = "def cleanse(a: _ArrayLike, axis: int = ..., tol: float = ...) -> _Array: ..."
+
+["pyscf.lib.linalg_helper"]
+__imports__ = ["import pyscf.lib.logger"]
+safe_eigh = "def safe_eigh(h: _ArrayLike, s: _ArrayLike, lindep: float = ...) -> tuple[_Array, _Array, _Array]: ..."
+eigh_by_blocks = "def eigh_by_blocks(h: _ArrayLike, s: _ArrayLike | None = ..., labels: Sequence[Any] | None = ...) -> tuple[_Array, _Array]: ..."
+eigh = "def eigh(a: _ArrayLike, *args: Any, **kwargs: Any) -> tuple[_Array, _Array]: ..."
+krylov = "def krylov(aop: Callable[..., Any], b: _ArrayLike, x0: _ArrayLike | None = ..., tol: float = ..., max_cycle: int = ..., dot: Callable[..., Any] = ..., lindep: float = ..., callback: Callable[..., Any] | None = ..., hermi: bool = ..., max_memory: float = ..., verbose: int | pyscf.lib.logger.Logger = ..., restart: int = ..., _scale: float = ...) -> _Array: ..."
+solve = "def solve(aop: Callable[..., Any], b: _ArrayLike, precond: Incomplete = ..., tol: float = ..., max_cycle: int = ..., dot: Callable[..., Any] = ..., lindep: float = ..., verbose: int | pyscf.lib.logger.Logger = ..., tol_residual: float | None = ...) -> _Array: ..."
+
+["pyscf.lib.scipy_helper"]
+pivoted_cholesky = "def pivoted_cholesky(A: _ArrayLike, tol: float = ..., lower: bool = ...) -> tuple[_Array, _Array, int]: ..."
+
+["pyscf.dft.libxc"]
+__imports__ = ["import pyscf.lib.logger"]
+libxc_version = "def libxc_version() -> str: ..."
+libxc_reference = "def libxc_reference() -> str: ..."
+libxc_reference_doi = "def libxc_reference_doi() -> str: ..."
+xc_type = "def xc_type(xc_code: str | int | np.integer[Any]) -> str: ..."
+is_nlc = "def is_nlc(xc_code: str | int | np.integer[Any]) -> bool: ..."
+max_deriv_order = "def max_deriv_order(xc_code: str | int | np.integer[Any]) -> int: ..."
+hybrid_coeff = "def hybrid_coeff(xc_code: str | int | np.integer[Any], spin: int = ...) -> float: ..."
+nlc_coeff = "def nlc_coeff(xc_code: str | int | np.integer[Any]) -> list[Any]: ..."
+rsh_coeff = "def rsh_coeff(xc_code: str | int | np.integer[Any]) -> tuple[float, float, float]: ..."
+parse_xc_name = "def parse_xc_name(xc_name: str = ...) -> tuple[int, int]: ..."
+parse_xc = "def parse_xc(description: str) -> tuple[tuple[float, float, float], list[Any]]: ..."
+eval_xc = "def eval_xc(xc_code: str | int | np.integer[Any], rho: _ArrayLike, spin: int = ..., relativity: int | bool = ..., deriv: int = ..., omega: float | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> tuple[_Array, tuple[_Array, ...] | None, tuple[_Array, ...] | None, tuple[_Array, ...] | None]: ..."
+eval_xc1 = "def eval_xc1(xc_code: str | int | np.integer[Any], rho: _ArrayLike, spin: int = ..., deriv: int = ..., omega: float | None = ...) -> _Array: ..."
+eval_xc_eff = "def eval_xc_eff(xc_code: str | int | np.integer[Any], rho: _ArrayLike, deriv: int = ..., omega: float | None = ..., spin: int | None = ...) -> _Array: ..."
+
+["pyscf.dft.libxc".XCFunctionalCache]
+xc_type = """@property
+def xc_type(self) -> str: ..."""
+is_nlc = """@property
+def is_nlc(self) -> bool: ..."""
+max_deriv_order = """@property
+def max_deriv_order(self) -> int: ..."""
+hybrid_coeff = """@property
+def hybrid_coeff(self) -> float: ..."""
+nlc_coeff = """@property
+def nlc_coeff(self) -> list[Any]: ..."""
+rsh_coeff = """@property
+def rsh_coeff(self) -> tuple[float, float, float]: ..."""
+
+["pyscf.dft.xcfun"]
+__imports__ = ["import pyscf.lib.logger"]
+xc_type = "def xc_type(xc_code: str | int | np.integer[Any]) -> str: ..."
+hybrid_coeff = "def hybrid_coeff(xc_code: str | int | np.integer[Any], spin: int = ...) -> float: ..."
+nlc_coeff = "def nlc_coeff(xc_code: str | int | np.integer[Any]) -> list[Any]: ..."
+rsh_coeff = "def rsh_coeff(xc_code: str | int | np.integer[Any]) -> tuple[float, float, float]: ..."
+parse_xc_name = "def parse_xc_name(xc_name: str) -> tuple[int, int]: ..."
+parse_xc = "def parse_xc(description: str) -> tuple[tuple[float, float, float], list[Any]]: ..."
+eval_xc = "def eval_xc(xc_code: str | int | np.integer[Any], rho: _ArrayLike, spin: int = ..., relativity: int | bool = ..., deriv: int = ..., omega: float | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> tuple[_Array, tuple[_Array, ...] | None, tuple[_Array, ...] | None, tuple[_Array, ...] | None]: ..."
+eval_xc_eff = "def eval_xc_eff(xc_code: str | int | np.integer[Any], rho: _ArrayLike, deriv: int = ..., omega: float | None = ..., spin: int | None = ...) -> _Array: ..."
+
+["pyscf.pbc.gto.eval_gto"]
+__imports__ = ["import pyscf.pbc.gto.cell"]
+eval_gto = "def eval_gto(cell: pyscf.pbc.gto.cell.Cell, eval_name: str, coords: _ArrayLike, comp: int | None = ..., kpts: _ArrayLike | None = ..., kpt: _ArrayLike | None = ..., shls_slice: Sequence[int] | None = ..., non0tab: _ArrayLike | None = ..., ao_loc: _ArrayLike | None = ..., cutoff: float | None = ..., out: _Array | None = ..., Ls: _ArrayLike | None = ..., rcut: float | None = ...) -> _Array: ..."
+_estimate_rcut = "def _estimate_rcut(cell: pyscf.pbc.gto.cell.Cell, deriv: int = ...) -> float: ..."
+
+["pyscf.pbc.df.fft_jk"]
+__imports__ = ["import pyscf.pbc.lib.kpts"]
+get_j_kpts = "def get_j_kpts(mydf: Incomplete, dm_kpts: _ArrayLike, hermi: int = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints = ..., kpts_band: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ...) -> _Array: ..."
+get_k_kpts = "def get_k_kpts(mydf: Incomplete, dm_kpts: _ArrayLike, hermi: int = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints = ..., kpts_band: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., exxdiv: str | None = ...) -> _Array: ..."
+get_jk = "def get_jk(mydf: Incomplete, dm: _ArrayLike, hermi: int = ..., kpt: _ArrayLike = ..., kpts_band: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., with_j: bool = ..., with_k: bool = ..., exxdiv: str | None = ...) -> tuple[_Array | Any, _Array | Any]: ..."
+get_j = "def get_j(mydf: Incomplete, dm: _ArrayLike, hermi: int = ..., kpt: _ArrayLike = ..., kpts_band: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ...) -> _Array: ..."
+get_k = "def get_k(mydf: Incomplete, dm: _ArrayLike, hermi: int = ..., kpt: _ArrayLike = ..., kpts_band: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., exxdiv: str | None = ...) -> _Array: ..."
+
+["pyscf.pbc.df.df_jk"]
+__imports__ = ["import pyscf.pbc.lib.kpts", "import pyscf.scf.hf"]
+_SCF_T = "_SCF_T = TypeVar('_SCF_T', bound=pyscf.scf.hf.SCF)"
+density_fit = "def density_fit(mf: _SCF_T, auxbasis: Incomplete = ..., mesh: Incomplete = ..., with_df: Incomplete = ...) -> _SCF_T: ..."
+get_j_kpts = "def get_j_kpts(mydf: Incomplete, dm_kpts: _ArrayLike, hermi: int = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints = ..., kpts_band: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ...) -> _Array: ..."
+get_j_kpts_kshift = "def get_j_kpts_kshift(mydf: Incomplete, dm_kpts: _ArrayLike, kshift: int, hermi: int = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints = ..., kpts_band: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ...) -> _Array: ..."
+get_k_kpts = "def get_k_kpts(mydf: Incomplete, dm_kpts: _ArrayLike, hermi: int = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints = ..., kpts_band: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., exxdiv: str | None = ...) -> _Array: ..."
+get_k_kpts_kshift = "def get_k_kpts_kshift(mydf: Incomplete, dm_kpts: _ArrayLike, kshift: int, hermi: int = ..., kpts: _ArrayLike | pyscf.pbc.lib.kpts.KPoints = ..., kpts_band: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., exxdiv: str | None = ...) -> _Array: ..."
+get_jk = "def get_jk(mydf: Incomplete, dm: _ArrayLike, hermi: int = ..., kpt: _ArrayLike = ..., kpts_band: _ArrayLike | pyscf.pbc.lib.kpts.KPoints | None = ..., with_j: bool = ..., with_k: bool = ..., exxdiv: str | None = ...) -> tuple[_Array | Any, _Array | Any]: ..."
+
+["pyscf.lo.boys"]
+__imports__ = ["import pyscf.lib.logger"]
+
+["pyscf.lo.boys".OrbitalLocalizer]
+stability_loop = """@overload
+def stability_loop(self, verbose: int | pyscf.lib.logger.Logger | None = ..., return_status: Literal[False] = ..., max_cycle: int = ..., backend: str = ...) -> _Array: ...
+@overload
+def stability_loop(self, verbose: int | pyscf.lib.logger.Logger | None = ..., *, return_status: Literal[True], max_cycle: int = ..., backend: str = ...) -> tuple[_Array, bool]: ...
+@overload
+def stability_loop(self, verbose: int | pyscf.lib.logger.Logger | None, return_status: Literal[True], max_cycle: int = ..., backend: str = ...) -> tuple[_Array, bool]: ...
+@overload
+def stability_loop(self, verbose: int | pyscf.lib.logger.Logger | None = ..., return_status: bool = ..., max_cycle: int = ..., backend: str = ...) -> _Array | tuple[_Array, bool]: ..."""
+
+["pyscf.qmmm.itrf".QMMMSCF]
+density_fit = "def density_fit(self, auxbasis: Incomplete = ..., with_df: Incomplete = ..., only_dfj: bool = ...) -> Self: ..."

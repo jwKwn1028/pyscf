@@ -1,0 +1,26 @@
+# Generated statically by tools/static_stubs.py from PySCF 2.15.0. Do not edit:
+# put corrections in tools/stub_overrides.toml and generate again.
+
+from typing import Any
+from _typeshed import Incomplete
+from numpy.typing import NDArray
+from typing_extensions import TypeAlias
+import pyscf.pbc.gto.cell
+
+from pyscf import lib as lib
+from pyscf.lib import logger as logger
+from pyscf.gto import mole as mole
+from pyscf.pbc import tools as tools
+
+_Array: TypeAlias = NDArray[Any]
+
+libpbc: Incomplete
+INTERPOLATION_ORDER: int
+def _bspline(u: Incomplete, n: Incomplete = ...) -> Incomplete: ...
+def _bspline_grad(u: Incomplete, n: Incomplete = ...) -> Incomplete: ...
+def bspline(u: Incomplete, ng: Incomplete, n: Incomplete = ..., deriv: int = ...) -> tuple[Incomplete, Incomplete, list[Any]]: ...
+def _get_ewald_direct(cell: pyscf.pbc.gto.cell.Cell, ew_eta: Incomplete = ..., ew_cut: Incomplete = ...) -> Incomplete: ...
+def _get_ewald_direct_nuc_grad(cell: pyscf.pbc.gto.cell.Cell, ew_eta: Incomplete = ..., ew_cut: Incomplete = ...) -> _Array: ...
+def particle_mesh_ewald(cell: pyscf.pbc.gto.cell.Cell, ew_eta: Incomplete = ..., ew_cut: Incomplete = ..., order: Incomplete = ...) -> Incomplete: ...
+def particle_mesh_ewald_nuc_grad(cell: pyscf.pbc.gto.cell.Cell, ew_eta: Incomplete = ..., ew_cut: Incomplete = ..., order: Incomplete = ...) -> _Array: ...
+def ewald_nuc_grad(cell: pyscf.pbc.gto.cell.Cell, ew_eta: Incomplete = ..., ew_cut: Incomplete = ...) -> _Array: ...

@@ -1,0 +1,36 @@
+# Generated statically by tools/static_stubs.py from PySCF 2.15.0. Do not edit:
+# put corrections in tools/stub_overrides.toml and generate again.
+
+from typing import Any, Sequence
+from _typeshed import Incomplete
+from numpy.typing import ArrayLike, NDArray
+from typing_extensions import TypeAlias
+import pyscf.cc.ccsd
+import pyscf.lib.logger
+
+from pyscf import lib as lib
+from pyscf.cc import _ccsd as _ccsd
+from pyscf.lib import logger as logger
+from pyscf.lib.parameters import LARGE_DENOM as LARGE_DENOM
+from pyscf.pbc.lib import kpts_helper as kpts_helper
+from pyscf.pbc.mp.kmp2 import get_frozen_mask as get_frozen_mask
+from pyscf.pbc.mp.kmp2 import get_nocc as get_nocc
+from pyscf.pbc.mp.kmp2 import get_nmo as get_nmo
+from pyscf.pbc.mp.kmp2 import padded_mo_coeff as padded_mo_coeff
+from pyscf.pbc.mp.kmp2 import padding_k_idx as padding_k_idx
+from pyscf.lib.numpy_helper import einsum as einsum
+
+_Array: TypeAlias = NDArray[Any]
+_ArrayLike: TypeAlias = ArrayLike
+
+def kernel(mycc: pyscf.cc.ccsd.CCSDBase, eris: Incomplete, t1: _ArrayLike | None = ..., t2: _ArrayLike | None = ..., max_memory: float = ..., verbose: int | pyscf.lib.logger.Logger = ...) -> Incomplete: ...
+def check_read_success(filename: Incomplete, **kwargs: Any) -> Incomplete: ...
+def transpose_t2(t2: _ArrayLike, nkpts: int, nocc: int | Sequence[int], nvir: int, kconserv: _ArrayLike, out: _Array | None = ...) -> _Array: ...
+def create_eris_vvop(vovv: Incomplete, oovv: Incomplete, nkpts: int, nocc: int | Sequence[int], nvir: int, kconserv: _ArrayLike, out: _Array | None = ...) -> _Array: ...
+def create_eris_vooo(ooov: Incomplete, nkpts: int, nocc: int | Sequence[int], nvir: int, kconserv: _ArrayLike, out: _Array | None = ...) -> _Array: ...
+def create_t3_eris(mycc: pyscf.cc.ccsd.CCSDBase, kconserv: _ArrayLike, eris: Incomplete, tmpfile: Incomplete = ...) -> tuple[Incomplete, Incomplete]: ...
+def _convert_to_int(kpt_indices: Incomplete) -> Incomplete: ...
+def _tile_list(kpt_indices: Incomplete) -> Incomplete: ...
+def zip_kpoints(kpt_indices: Incomplete) -> Incomplete: ...
+def get_data_slices(kpt_indices: Incomplete, orb_indices: Incomplete, kconserv: _ArrayLike) -> tuple[Incomplete, Incomplete, Incomplete, Incomplete]: ...
+def _get_epqr(pindices: Incomplete, qindices: Incomplete, rindices: Incomplete, fac: Incomplete = ..., large_num: float = ...) -> _Array: ...
