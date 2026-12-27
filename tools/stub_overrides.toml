@@ -105,11 +105,13 @@ __imports__ = [
 inter_distance = "def inter_distance(mol: MoleBase, coords: _ArrayLike | None = ...) -> _Array: ..."
 format_atom = "def format_atom(atoms: Incomplete, origin: Incomplete = ..., axes: _ArrayLike | None = ..., unit: Incomplete = ...) -> list[Any]: ..."
 tot_electrons = "def tot_electrons(mol: MoleBase) -> int: ..."
+gto_norm = "def gto_norm(l: int | _Array, expnt: Incomplete) -> Incomplete: ..."
 classical_coulomb_energy = "def classical_coulomb_energy(mol: MoleBase, charges: _ArrayLike | None = ..., coords: _ArrayLike | None = ...) -> float: ..."
 dumps = "def dumps(mol: MoleBase) -> str: ..."
 intor_cross = "def intor_cross(intor: str, mol1: MoleBase, mol2: MoleBase, comp: int | None = ..., grids: _ArrayLike | None = ...) -> _Array: ..."
 
 ["pyscf.gto.mole".MoleBase]
+gto_norm = "def gto_norm(self, l: int | _Array, expnt: Incomplete) -> Incomplete: ..."
 spin = "spin: int"
 max_memory = "max_memory: float"
 _atm = "_atm: _Array"
@@ -238,6 +240,7 @@ __call__ = "def __call__(self, mol_or_geom: Incomplete, **kwargs: Any) -> float:
 e_tot = "e_tot: float"
 converged = "converged: bool"
 chkfile = "chkfile: str | bool | None"
+init_guess = "init_guess: str | _Array"  # a density matrix is used as is
 mo_energy = "mo_energy: Incomplete"
 mo_coeff = "mo_coeff: Incomplete"
 mo_occ = "mo_occ: Incomplete"

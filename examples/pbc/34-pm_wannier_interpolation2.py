@@ -10,8 +10,10 @@ band structure.
 '''
 
 
+import numpy
 from pyscf.pbc import gto, scf
 from pyscf.pbc.lo import KPM
+from pyscf.pbc.lo.interpolation import wannier_interpolation
 from pyscf.lib import logger
 
 atom = '''

@@ -1,0 +1,7 @@
+{
+  "include": ["tools"],
+  "stubPath": "typings",
+  "typeCheckingMode": "standard",
+  "venvPath": "/home/kjw1028/miniconda3/envs",
+  "venv": "pyscfenv"
+}

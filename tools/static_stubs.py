@@ -101,6 +101,12 @@ RENDER = {
 
 NUMBERS = ['int', 'float', 'complex']
 
+
+def widest_number(kinds: set[Kind]) -> str:
+    '''The numeric kind that accepts all the others, e.g. float for {int, float}.'''
+    return [n for n in NUMBERS if n in kinds][-1]
+
+
 DOC_TYPES: dict[str, str] = {
     'int': 'int',
     'integer': 'int',
@@ -377,7 +383,7 @@ def is_generator_body(node: ast.AST) -> bool:
 
 def collect_returns(body: list[ast.stmt]) -> list[ast.Return]:
     found: list[ast.Return] = []
-    stack = list(body)
+    stack: list[ast.AST] = list(body)
     while stack:
         cur = stack.pop()
         if isinstance(cur, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
@@ -428,7 +434,7 @@ def body_only_raises(body: list[ast.stmt]) -> bool:
 
 def collect_local_imports(body: list[ast.stmt], module_name: str, is_pkg: bool) -> dict[str, ImportRef]:
     found: dict[str, ImportRef] = {}
-    stack = list(body)
+    stack: list[ast.AST] = list(body)
     while stack:
         cur = stack.pop()
         if isinstance(cur, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
@@ -1391,11 +1397,11 @@ class StaticPySCF:
                 if not parts:
                     return None
                 res = self.resolve_symbol(mod_name, parts)
-                if res is None or res[1] is None:
+                if res is None:
                     return None
                 t_mod, t_name = res
                 m = self.modules.get(t_mod)
-                if m is None:
+                if m is None or t_name is None:
                     return None
                 if '.' in t_name:
                     cname, mname = t_name.split('.', 1)
@@ -1612,8 +1618,9 @@ class StaticPySCF:
     def _infer_func_returns(self, fn: FuncInfo) -> bool:
         if fn.override_seeded:
             return False
+        new_kinds: set[Kind]
         if fn.name == '__init__' and fn.owner_cls is not None:
-            new_kinds: set[Kind] = {'None'}
+            new_kinds = {'None'}
         elif fn.is_generator or fn.raise_only:
             new_kinds = set()
         elif fn.returns_none_only:
@@ -1731,7 +1738,7 @@ class StaticPySCF:
                 if len(col) == 1:
                     items.append(next(iter(col)))
                 elif col <= set(NUMBERS):
-                    items.append(max(col, key=NUMBERS.index))
+                    items.append(widest_number(col))
                 elif all(isinstance(k, Obj) for k in col):
                     cc = self.common_class([k.cls for k in col if isinstance(k, Obj)])
                     items.append(Obj(cc) if cc else UNKNOWN)
@@ -1755,7 +1762,7 @@ class StaticPySCF:
             if nums and (left <= set(NUMBERS) | {'bool'}) and (right <= set(NUMBERS) | {'bool'}):
                 if isinstance(expr.op, ast.Div) and nums == {'int'}:
                     return {'float'}
-                return {max(nums, key=NUMBERS.index)}
+                return {widest_number(nums)}
             return set()
         if isinstance(expr, ast.Name):
             if expr.id in env:
@@ -2291,7 +2298,7 @@ def _annotate_values(
     if objs or tups:
         return None
     if kinds <= set(NUMBERS):
-        return max(kinds, key=NUMBERS.index)
+        return widest_number(kinds)
     if len(kinds) == 1:
         k = next(iter(kinds))
         return RENDER.get(k) if isinstance(k, str) else None
@@ -2449,9 +2456,10 @@ class StaticStubWriter:
         default_lk = literal_kind(default_expr)
         docs = self.az.class_doc_types(cls_key)
         if name in docs:
-            if docs[name] is None:
+            doc_kind = docs[name]
+            if doc_kind is None:
                 return None
-            text = self.doc_annotation(docs[name], for_param=False)  # type: ignore[arg-type]
+            text = self.doc_annotation(doc_kind, for_param=False)
             if name == 'chkfile' and text in ('str', 'str | None'):
                 text = 'str | bool | None'
             if (default_lk == 'None' or 'None' in kinds) and not text.endswith('| None'):

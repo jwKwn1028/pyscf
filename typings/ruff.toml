@@ -1,0 +1,6 @@
+# Stricter than ../.ruff.toml, which ignores rules that matter for stubs (F401, F403).
+target-version = "py39"
+line-length = 120
+
+[lint]
+select = ["F", "PYI"]

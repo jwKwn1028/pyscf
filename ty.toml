@@ -1,0 +1,12 @@
+# What a bare "ty check" scans. Other files can still be checked by name.
+[src]
+include = ["tools"]
+
+[environment]
+python = "/home/kjw1028/miniconda3/envs/pyscfenv"
+python-version = "3.12"  # otherwise ty uses 3.9, from requires-python in pyproject.toml
+extra-paths = ["typings"]  # holds the pyscf-stubs package
+
+# Infer return types for PySCF functions that the stubs do not cover.
+[analysis]
+return-type-inference = "always"

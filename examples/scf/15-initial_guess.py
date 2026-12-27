@@ -131,6 +131,9 @@ mf.kernel() # Will use the above basis for C atoms
 # It is allowed to use the chkfile of different molecule because the density
 # matrix is projected to the target molecule.
 #
+mf0 = scf.RHF(mol0).run()
+chkfile_name = mf0.chkfile
+
 mf = scf.RHF(mol)
 mf.chkfile = chkfile_name
 mf.init_guess = 'chkfile'

@@ -160,7 +160,7 @@ def _cart_mol_abs_ovlp_matrix(mol, nroots=500):
 
 
 def approx_S_abs(mol, nroots=500):
-    """Compute the approximated absolute overlap matrix.
+    r"""Compute the approximated absolute overlap matrix.
 
     The calculation is only exact for uncontracted, cartesian basis functions.
     Since the absolute value is not a linear function, the

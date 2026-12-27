@@ -28,4 +28,4 @@ mf.kernel()
 #     <|1j * s · U_SOC|> 
 # This matrix can be obtained using the `ecp_int` function.
 from pyscf.pbc.gto.ecp import ecp_int
-h_soc = ecp_int(cell, kpt, intor='ECPso')
+h_soc = ecp_int(cell, intor='ECPso')
