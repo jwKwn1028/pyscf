@@ -76,6 +76,10 @@ OVERRIDES = Path(__file__).resolve().with_name('stub_overrides.toml')
 PROBE_SECONDS = 120  # limit for one calculation
 CALL_SECONDS = 20    # limit for one method called on a finished calculation
 MAX_SAMPLES = 50     # return values recorded per function and calculation
+MIN_PYTHON = '3.9'   # oldest Python the stubs support, as in typings/pyproject.toml
+
+# What ruff, ty, basedpyright and stubtest print when they ran but checked nothing.
+NOTHING_CHECKED = re.compile('no python files found|no source files found|not checking stubs', re.IGNORECASE)
 
 SKIP_DIRS = {'test', 'tests', 'deps', 'examples'}
 SKIP_FILES = {'__all__', '__config__', '__main__'}
@@ -1205,10 +1209,12 @@ def verify(args: argparse.Namespace) -> int:
     return 1 if wrong else 0
 
 
-def run_tool(label: str, command: list, report: Path, cwd: Path) -> None:
+def run_tool(label: str, command: list, report: Path, cwd: Path) -> bool:
+    '''Run one checker and save its report. Returns False if it ran without checking the
+    stubs. ty and ruff call that a success.'''
     if shutil.which(command[0]) is None:
         print(f'{label}: {command[0]} not found, skipped')
-        return
+        return True
     start = time.time()
     result = subprocess.run(command, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True, check=False)
@@ -1218,10 +1224,16 @@ def run_tool(label: str, command: list, report: Path, cwd: Path) -> None:
           f'{time.time() - start:.0f} s, see {report}')
     for line in lines[-1:]:
         print(f'  {line[:200]}')
+    # 0 and 1 mean "no findings" and "findings"; anything else is a bad setup or a crash.
+    if result.returncode not in (0, 1) or NOTHING_CHECKED.search(result.stdout):
+        print(f'  FAILED: {label} did not check the stubs')
+        return False
+    return True
 
 
 def check(args: argparse.Namespace) -> int:
-    '''Run the type checkers on the stubs. They report; nothing is changed.'''
+    '''Run the type checkers on the stubs. They report; nothing is changed. The exit code
+    is 1 only if a checker did not do its job: findings are expected.'''
     if args.typings:
         stub_pkg = REVIEWED_PKG
         work_root = DRAFT
@@ -1234,14 +1246,15 @@ def check(args: argparse.Namespace) -> int:
             sys.exit('The checkers need stubs for the whole package. Run "generate" without --modules.')
         stub_pkg = DRAFT_PKG
         work_root = DRAFT
-    if not stub_pkg.exists():
-        sys.exit(f'No stub directory found at {stub_pkg}. Run "generate" first.')
+    if not any(stub_pkg.rglob('*.pyi')):
+        sys.exit(f'No stubs found in {stub_pkg}. Run "generate" first.')
     work_root.mkdir(parents=True, exist_ok=True)
     reports = work_root / 'reports'
     reports.mkdir(exist_ok=True)
 
-    run_tool('ruff', ['ruff', 'check', '--isolated', '--select', 'F,PYI', '--output-format', 'concise',
-                      str(stub_pkg)], reports / 'ruff.txt', work_root)
+    checked = [run_tool('ruff', ['ruff', 'check', '--isolated', '--select', 'F,PYI',
+                                 '--output-format', 'concise', str(stub_pkg)],
+                        reports / 'ruff.txt', work_root)]
 
     # ty and basedpyright treat a *-stubs directory as an overlay rather than as files to
     # check, so give them the same files in a directory called pyscf.
@@ -1249,16 +1262,20 @@ def check(args: argparse.Namespace) -> int:
     if lint.exists():
         shutil.rmtree(lint)
     shutil.copytree(stub_pkg, lint / 'pyscf')
-    run_tool('ty', ['ty', 'check', '--project', str(lint), '--python', sys.prefix,
-                    '--output-format', 'concise', 'pyscf'], reports / 'ty.txt', lint)
+    # Each gets its own config, so that the result does not depend on the ones in the repo
+    # root. Without a version, they would assume that of the Python running this script.
+    (lint / 'ty.toml').write_text(f'[environment]\npython-version = "{MIN_PYTHON}"\n')
+    checked.append(run_tool('ty', ['ty', 'check', '--project', str(lint), '--python', sys.prefix,
+                                   '--output-format', 'concise', 'pyscf'], reports / 'ty.txt', lint))
     config = lint / 'pyrightconfig.json'
-    config.write_text(json.dumps({'include': ['pyscf'], 'typeCheckingMode': 'standard'}))
-    run_tool('basedpyright', ['basedpyright', '-p', str(config), '--pythonpath', sys.executable],
-             reports / 'basedpyright.txt', lint)
+    config.write_text(json.dumps({'include': ['pyscf'], 'typeCheckingMode': 'standard',
+                                  'pythonVersion': MIN_PYTHON}))
+    checked.append(run_tool('basedpyright', ['basedpyright', '-p', str(config), '--pythonpath', sys.executable],
+                            reports / 'basedpyright.txt', lint))
 
     if args.skip_stubtest or not ALLOWLIST.exists():
         print('stubtest: skipped (no runtime pyscf/allowlist)')
-        return 0
+        return 0 if all(checked) else 1
     # mypy only accepts a partial stub package that is installed, so install it in a
     # throwaway environment that can see the packages of this one.
     venv = work_root / 'venv'
@@ -1274,11 +1291,11 @@ def check(args: argparse.Namespace) -> int:
     config = work_root / 'mypy.ini'
     config.write_text('[mypy]\nfollow_untyped_imports = True\n\n'
                       '[mypy-pyscf.*]\nfollow_untyped_imports = True\nignore_errors = True\n')
-    run_tool('stubtest', [str(python), '-m', 'mypy.stubtest', 'pyscf', '--concise',
-                          '--ignore-missing-stub', '--ignore-unused-allowlist',
-                          '--allowlist', str(ALLOWLIST), '--mypy-config-file', str(config)],
-             reports / 'stubtest.txt', work_root)
-    return 0
+    checked.append(run_tool('stubtest', [str(python), '-m', 'mypy.stubtest', 'pyscf', '--concise',
+                                         '--ignore-missing-stub', '--ignore-unused-allowlist',
+                                         '--allowlist', str(ALLOWLIST), '--mypy-config-file', str(config)],
+                            reports / 'stubtest.txt', work_root))
+    return 0 if all(checked) else 1
 
 
 def promote(args: argparse.Namespace) -> int:

@@ -100,7 +100,7 @@ class SCF(pyscf.lib.misc.StreamObject):
     conv_tol_grad: float | None
     conv_tol_cpscf: float
     max_cycle: int
-    init_guess: str
+    init_guess: str | _Array
     sap_basis: str | dict[Any, Any]
     disp: Incomplete
     diis: Incomplete
