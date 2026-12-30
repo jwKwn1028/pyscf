@@ -1668,6 +1668,8 @@ class StaticPySCF:
                                     if isinstance(elt, ast.Name):
                                         env[elt.id] = env.get(elt.id, set()) | {UNKNOWN}
                 elif isinstance(stmt, ast.AugAssign) and isinstance(stmt.target, ast.Name):
+                    if env.get(stmt.target.id) == {'Array'}:
+                        continue  # vmat *= fac works in place, so vmat is still an array
                     rhs = self._eval_expr(stmt.value, fn.module, fn.owner_cls, fn.local_imports, env)
                     if rhs:
                         env[stmt.target.id] = env.get(stmt.target.id, set()) | rhs

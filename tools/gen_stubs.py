@@ -43,6 +43,7 @@ import contextlib
 import dis
 import importlib
 import inspect
+import io
 import json
 import os
 import re
@@ -50,6 +51,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import types
@@ -76,6 +78,7 @@ OVERRIDES = Path(__file__).resolve().with_name('stub_overrides.toml')
 PROBE_SECONDS = 120  # limit for one calculation
 CALL_SECONDS = 20    # limit for one method called on a finished calculation
 MAX_SAMPLES = 50     # return values recorded per function and calculation
+MAX_LOST = 20        # lost types printed by check; the report has all of them
 MIN_PYTHON = '3.9'   # oldest Python the stubs support, as in typings/pyproject.toml
 
 # What ruff, ty, basedpyright and stubtest print when they ran but checked nothing.
@@ -1209,6 +1212,73 @@ def verify(args: argparse.Namespace) -> int:
     return 1 if wrong else 0
 
 
+def stub_annotations(source: str) -> dict:
+    '''{(name, n): annotation} for each return value, parameter and attribute of a stub.
+    n tells apart definitions that share a name: overloads and property setters.'''
+    found = {}
+    count = Counter()
+
+    def walk(body: list, prefix: str) -> None:
+        for node in body:
+            if isinstance(node, ast.ClassDef):
+                walk(node.body, f'{prefix}{node.name}.')
+            elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+                found[prefix + node.target.id, 0] = ast.unparse(node.annotation)
+            elif isinstance(node, ast.FunctionDef):
+                name = prefix + node.name
+                n = count[name]
+                count[name] += 1
+                if node.returns is not None:
+                    found[f'{name}()', n] = ast.unparse(node.returns)
+                a = node.args
+                for arg in [*a.posonlyargs, *a.args, a.vararg, *a.kwonlyargs, a.kwarg]:
+                    if arg is not None and arg.annotation is not None:
+                        found[f'{name}({arg.arg})', n] = ast.unparse(arg.annotation)
+
+    walk(ast.parse(source).body, '')
+    return found
+
+
+def lost_types(old: str, new: str) -> list[str]:
+    '''The types that are less complete in the new version of a stub. Names that are gone
+    do not count: PySCF removed them.'''
+    after = stub_annotations(new)
+    lost = []
+    for key, before in stub_annotations(old).items():
+        now = after.get(key, before)
+        if now.count('Incomplete') > before.count('Incomplete') or before != now == 'Incomplete':
+            lost.append(f'{key[0]}: {before} -> {now}')
+    return lost
+
+
+def compare_with_commit(stub_pkg: Path, report: Path, repo: Path = ROOT) -> None:
+    '''Warn about types that the last committed stubs had and these do not. The checkers
+    accept Incomplete everywhere, so they cannot notice.'''
+    where = REVIEWED_PKG.relative_to(ROOT).as_posix()
+    archive = subprocess.run(['git', 'archive', '--format=tar', f'HEAD:{where}'], cwd=repo,
+                             capture_output=True, check=False)
+    if archive.returncode != 0:
+        print('lost types: skipped (no committed stubs to compare with)')
+        return
+    lost = []
+    with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as tar:
+        for member in tar:
+            path = stub_pkg / member.name
+            file = tar.extractfile(member)  # None for a directory
+            if file is not None and path.suffix == '.pyi' and path.exists():
+                changes = lost_types(file.read().decode(), path.read_text(encoding='utf-8'))
+                lost += [f'{member.name}: {line}' for line in changes]
+    report.write_text(''.join(f'{line}\n' for line in lost), encoding='utf-8')
+    if not lost:
+        print('lost types: none since the last commit')
+        return
+    print(f'lost types: WARNING, {len(lost)} types are less complete than in the last commit, see {report}')
+    for line in lost[:MAX_LOST]:
+        print(f'  {line[:200]}')
+    if len(lost) > MAX_LOST:
+        print(f'  ... and {len(lost) - MAX_LOST} more')
+
+
 def run_tool(label: str, command: list, report: Path, cwd: Path) -> bool:
     '''Run one checker and save its report. Returns False if it ran without checking the
     stubs. ty and ruff call that a success.'''
@@ -1233,7 +1303,8 @@ def run_tool(label: str, command: list, report: Path, cwd: Path) -> bool:
 
 def check(args: argparse.Namespace) -> int:
     '''Run the type checkers on the stubs. They report; nothing is changed. The exit code
-    is 1 only if a checker did not do its job: findings are expected.'''
+    is 1 only if a checker did not do its job: findings are expected, and so are lost types
+    now and then, when PySCF itself changes.'''
     if args.typings:
         stub_pkg = REVIEWED_PKG
         work_root = DRAFT
@@ -1272,6 +1343,7 @@ def check(args: argparse.Namespace) -> int:
                                   'pythonVersion': MIN_PYTHON}))
     checked.append(run_tool('basedpyright', ['basedpyright', '-p', str(config), '--pythonpath', sys.executable],
                             reports / 'basedpyright.txt', lint))
+    compare_with_commit(stub_pkg, reports / 'lost_types.txt')
 
     if args.skip_stubtest or not ALLOWLIST.exists():
         print('stubtest: skipped (no runtime pyscf/allowlist)')

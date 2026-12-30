@@ -5,7 +5,6 @@ from typing import Any
 from _typeshed import Incomplete
 from numpy.typing import ArrayLike, NDArray
 from typing_extensions import Self, TypeAlias
-import pyscf.gto.mole
 import pyscf.pbc.gto.cell
 import pyscf.pbc.lib.kpts
 import pyscf.pbc.scf.kghf
@@ -41,6 +40,4 @@ class KsymAdaptedKGHF(pyscf.pbc.scf.khf_ksymm.KsymAdaptedKSCF, pyscf.pbc.scf.kgh
     @property
     def orbsym(self) -> list[Any]: ...
     def jk_method(self, J: str = ..., K: Incomplete = ...) -> Self: ...
-    def init_guess_by_minao(self, mol: pyscf.gto.mole.MoleBase | None = ...) -> _Array: ...
-    def init_guess_by_atom(self, mol: pyscf.gto.mole.MoleBase | None = ...) -> _Array: ...
 KGHF = KsymAdaptedKGHF

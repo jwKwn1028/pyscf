@@ -1,15 +1,16 @@
 # Generated statically by tools/static_stubs.py from PySCF 2.15.0. Do not edit:
 # put corrections in tools/stub_overrides.toml and generate again.
 
-from typing import Sequence
+from typing import Any, Sequence
 from _typeshed import Incomplete
-from numpy.typing import ArrayLike
+from numpy.typing import ArrayLike, NDArray
 from typing_extensions import TypeAlias
 
 from pyscf import lib as lib
 from pyscf.fci import cistring as cistring
 from pyscf.fci.addons import _unpack_nelec as _unpack_nelec
 
+_Array: TypeAlias = NDArray[Any]
 _ArrayLike: TypeAlias = ArrayLike
 
 librdm: Incomplete
@@ -19,4 +20,4 @@ def spin_square0(fcivec: _ArrayLike, norb: int, nelec: int | Sequence[int]) -> t
 def local_spin(fcivec: _ArrayLike, norb: int, nelec: int | Sequence[int], mo_coeff: _ArrayLike | None = ..., ovlp: Incomplete = ..., aolst: Incomplete = ...) -> tuple[Incomplete, Incomplete]: ...
 def make_rdm2_baab(fcivec: _ArrayLike, norb: int, nelec: int | Sequence[int]) -> Incomplete: ...
 def make_rdm2_abba(fcivec: _ArrayLike, norb: int, nelec: int | Sequence[int]) -> Incomplete: ...
-def contract_ss(fcivec: _ArrayLike, norb: int, nelec: int | Sequence[int]) -> Incomplete: ...
+def contract_ss(fcivec: _ArrayLike, norb: int, nelec: int | Sequence[int]) -> _Array: ...

@@ -216,6 +216,7 @@ __imports__ = [
     "import pyscf.gto.mole",
     "import pyscf.lib.logger",
     "import pyscf.scf.ghf",
+    "import pyscf.scf._vhf",
     "import pyscf.scf.uhf",
 ]
 kernel = "def kernel(mf: SCF, conv_tol: float = ..., conv_tol_grad: float | None = ..., dump_chk: bool = ..., dm0: _ArrayLike | None = ..., callback: Callable[..., Any] | None = ..., conv_check: bool = ..., **kwargs: Any) -> tuple[bool, float, _Array, _Array, _Array]: ..."
@@ -232,6 +233,14 @@ damping = "def damping(f: _ArrayLike, f_prev: _ArrayLike, factor: float) -> _Arr
 dip_moment = "def dip_moment(mol: pyscf.gto.mole.MoleBase, dm: _ArrayLike, unit: Incomplete = ..., origin: Incomplete = ..., verbose: int | pyscf.lib.logger.Logger = ..., **kwargs: Any) -> _Array: ..."
 quad_moment = "def quad_moment(mol: pyscf.gto.mole.MoleBase, dm: _ArrayLike, unit: Incomplete = ..., origin: Incomplete = ..., verbose: int | pyscf.lib.logger.Logger = ..., **kwargs: Any) -> _Array: ..."
 as_scanner = "def as_scanner(mf: SCF) -> SCF_Scanner: ..."
+_R = "_R = TypeVar('_R')"
+get_init_guess = "def get_init_guess(mol: pyscf.gto.mole.MoleBase, key: str = ..., **kwargs: Any) -> _Array: ..."
+Kgwh = "def Kgwh(Ei: float, Ej: float, updated_rule: bool = ...) -> float: ..."
+dot_eri_dm = "def dot_eri_dm(eri: _ArrayLike, dm: _ArrayLike, hermi: int = ..., with_j: bool = ..., with_k: bool = ...) -> tuple[_Array, _Array]: ..."
+eig = "def eig(h: Incomplete, s: Incomplete, overwrite: bool = ...) -> tuple[_Array, _Array]: ..."
+canonicalize = "def canonicalize(mf: SCF, mo_coeff: _ArrayLike, mo_occ: _ArrayLike, fock: _ArrayLike | None = ...) -> tuple[_Array, _Array]: ..."
+uniq_var_indices = "def uniq_var_indices(mo_occ: _ArrayLike) -> _Array: ..."
+pack_uniq_var = "def pack_uniq_var(x: _Array, mo_occ: _ArrayLike) -> _Array: ..."
 
 ["pyscf.scf.hf".SCF_Scanner]
 __call__ = "def __call__(self, mol_or_geom: Incomplete, **kwargs: Any) -> float: ..."
@@ -273,11 +282,53 @@ to_uks = "def to_uks(self, xc: str = ...) -> pyscf.dft.uks.UKS: ..."
 to_gks = "def to_gks(self, xc: str = ...) -> pyscf.dft.gks.GKS: ..."
 x2c1e = "def x2c1e(self) -> Incomplete: ..."
 x2c = "def x2c(self) -> Incomplete: ..."
+build = "def build(self, mol: pyscf.gto.mole.MoleBase | None = ...) -> Self: ..."
+get_grad = "def get_grad(self, mo_coeff: _ArrayLike, mo_occ: _ArrayLike, fock: _ArrayLike | None = ...) -> _Array: ..."
+init_guess_by_minao = "def init_guess_by_minao(self, mol: pyscf.gto.mole.MoleBase | None = ...) -> _Array: ..."
+init_guess_by_atom = "def init_guess_by_atom(self, mol: pyscf.gto.mole.MoleBase | None = ...) -> _Array: ..."
+init_guess_by_1e = "def init_guess_by_1e(self, mol: pyscf.gto.mole.MoleBase | None = ...) -> _Array: ..."
+init_guess_by_chkfile = "def init_guess_by_chkfile(self, chkfile: str | bool | None = ..., project: bool | None = ...) -> _Array: ..."
+from_chk = "def from_chk(self, chkfile: str | bool | None = ..., project: bool | None = ...) -> _Array: ..."
+get_init_guess = "def get_init_guess(self, mol: pyscf.gto.mole.MoleBase | None = ..., key: str = ..., **kwargs: Any) -> _Array: ..."
+mayer_bond_order = "def mayer_bond_order(self, mol: pyscf.gto.mole.MoleBase | None = ..., dm: _ArrayLike | None = ..., s: _ArrayLike | None = ..., verbose: int | pyscf.lib.logger.Logger = ...) -> _Array: ..."
+wiberg_bond_order = "def wiberg_bond_order(self, mol: pyscf.gto.mole.MoleBase | None = ..., dm: _ArrayLike | None = ..., s: _ArrayLike | None = ..., verbose: int | pyscf.lib.logger.Logger = ...) -> _Array: ..."
+remove_soscf = "def remove_soscf(self) -> Self: ..."
+nuc_grad_method = "def nuc_grad_method(self) -> pyscf.grad.rhf.GradientsBase: ..."
+apply = """@overload
+def apply(self, fn: Callable[..., _R], *args: Any, **kwargs: Any) -> _R: ...
+@overload
+def apply(self, fn: str, *args: Any, **kwargs: Any) -> Incomplete: ..."""
+get_dispersion = "def get_dispersion(self, disp: str | None = ..., with_3body: bool | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> float: ..."
+get_gcp = "def get_gcp(self, gcp: bool | str | None = ..., verbose: int | pyscf.lib.logger.Logger | None = ...) -> float: ..."
+QMMM = "def QMMM(self, atoms_or_coords: Incomplete, charges: _ArrayLike, radii: _ArrayLike | None = ..., unit: str | None = ...) -> Self: ..."
+from_fcidump = "def from_fcidump(self, filename: Incomplete, molpro_orbsym: Incomplete = ...) -> Self: ..."
+# Set only after density_fit(), a solvent model or sfx2c1e(), or for symmetric molecules
+with_df = "with_df: Incomplete"
+with_solvent = "with_solvent: Incomplete"
+with_x2c = "with_x2c: Incomplete"
+irrep_nelec = "irrep_nelec: Incomplete"
 
 ["pyscf.scf.hf".RHF]
 SMD = "def SMD(self, solvent_obj: Incomplete = ..., dm: _ArrayLike | None = ...) -> Self: ..."
 to_ks = "def to_ks(self, xc: str = ...) -> pyscf.dft.rks.RKS: ..."
 spin_square = "def spin_square(self, mo_coeff: _ArrayLike | None = ..., s: _ArrayLike | None = ...) -> tuple[float, float]: ..."
+check_sanity = "def check_sanity(self) -> Self: ..."
+get_init_guess = "def get_init_guess(self, mol: pyscf.gto.mole.MoleBase | None = ..., key: str = ..., **kwargs: Any) -> _Array: ..."
+get_jk = "def get_jk(self, mol: pyscf.gto.mole.MoleBase | None = ..., dm: _ArrayLike | None = ..., hermi: int = ..., with_j: bool = ..., with_k: bool = ..., omega: float | None = ...) -> tuple[_Array, _Array]: ..."
+eig = "def eig(self, h: Incomplete, s: Incomplete, overwrite: bool = ..., x: Incomplete = ...) -> tuple[_Array, _Array]: ..."
+get_occ = "def get_occ(self, mo_energy: _ArrayLike | None = ..., mo_coeff: _ArrayLike | None = ...) -> _Array: ..."
+make_rdm2 = "def make_rdm2(self, mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., **kwargs: Any) -> _Array: ..."
+canonicalize = "def canonicalize(self, mo_coeff: _ArrayLike, mo_occ: _ArrayLike, fock: _ArrayLike | None = ...) -> tuple[_Array, _Array]: ..."
+mulliken_pop = "def mulliken_pop(self, mol: pyscf.gto.mole.MoleBase | None = ..., dm: _ArrayLike | None = ..., s: _ArrayLike | None = ..., verbose: int | pyscf.lib.logger.Logger = ...) -> tuple[_Array, _Array]: ..."
+mulliken_meta = "def mulliken_meta(self, mol: pyscf.gto.mole.MoleBase | None = ..., dm: _ArrayLike | None = ..., verbose: int | pyscf.lib.logger.Logger = ..., pre_orth_method: str = ..., s: _ArrayLike | None = ...) -> tuple[_Array, _Array]: ..."
+init_direct_scf = "def init_direct_scf(self, mol: pyscf.gto.mole.MoleBase | None = ...) -> pyscf.scf._vhf._VHFOpt: ..."
+gen_response = "def gen_response(self, mo_coeff: _ArrayLike | None = ..., mo_occ: _ArrayLike | None = ..., *, dm0: _ArrayLike | None = ..., singlet: bool | None = ..., hermi: int = ..., max_memory: float | None = ..., with_nlc: bool = ..., grids: pyscf.dft.gen_grid.Grids | None = ...) -> Callable[[_ArrayLike], _Array]: ..."
+stability = """@overload
+def stability(self, internal: bool = ..., external: bool = ..., verbose: int | pyscf.lib.logger.Logger | None = ..., return_status: Literal[False] = ..., **kwargs: Any) -> tuple[_Array, Incomplete]: ...
+@overload
+def stability(self, internal: bool = ..., external: bool = ..., verbose: int | pyscf.lib.logger.Logger | None = ..., *, return_status: Literal[True], **kwargs: Any) -> tuple[_Array, Incomplete, bool, Incomplete]: ...
+@overload
+def stability(self, internal: bool = ..., external: bool = ..., verbose: int | pyscf.lib.logger.Logger | None = ..., return_status: bool = ..., **kwargs: Any) -> Incomplete: ..."""
 
 ["pyscf.scf.uhf".UHF]
 __imports__ = []
@@ -1012,3 +1063,12 @@ def stability_loop(self, verbose: int | pyscf.lib.logger.Logger | None = ..., re
 
 ["pyscf.qmmm.itrf".QMMMSCF]
 density_fit = "def density_fit(self, auxbasis: Incomplete = ..., with_df: Incomplete = ..., only_dfj: bool = ...) -> Self: ..."
+
+["pyscf.scf.atom_ks".AtomSphAverageRKS]
+get_grad = "def get_grad(self, mo_coeff: _ArrayLike, mo_occ: _ArrayLike, fock: _ArrayLike | None = ...) -> Incomplete: ..."  # a literal 0
+
+["pyscf.soscf.newton_ah"]
+__imports__ = ["import pyscf.scf.hf"]
+_SCF_T = "_SCF_T = TypeVar('_SCF_T', bound=pyscf.scf.hf.SCF)"
+newton = "def newton(mf: _SCF_T) -> _SCF_T: ..."
+remove_soscf = "def remove_soscf(mf: _SCF_T) -> _SCF_T: ..."

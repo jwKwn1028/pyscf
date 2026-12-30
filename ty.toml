@@ -1,6 +1,7 @@
-# What a bare "ty check" scans. Other files can still be checked by name.
+# A bare "ty check" skips these folders, but naming one still checks it: "ty check examples".
+# Do not use include here: ty would then check nothing in other folders and report success.
 [src]
-include = ["tools"]
+exclude = ["pyscf", "examples", "typings", "build", "doc_legacy"]
 
 [environment]
 python = "/home/kjw1028/miniconda3/envs/pyscfenv"
